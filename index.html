@@ -13,13 +13,13 @@ main{max-width:720px;margin:auto;padding:0 14px}.stats{display:grid;grid-templat
 .toolbar{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px;font-size:13px;white-space:nowrap;color:var(--ink)}.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
 .sectionhead{display:flex;align-items:center;justify-content:space-between;margin:10px 2px}.sectionhead h2{font-size:16px;margin:0}.count{font-size:12px;color:var(--muted)}
 .tasklist{display:grid;gap:9px}.task{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:start}.task.done{opacity:.58}.task.done .tasktitle{text-decoration:line-through}.check{width:21px;height:21px;accent-color:var(--green);margin:2px 0 0}.tasktitle{font-weight:600;font-size:15px;line-height:1.4;overflow-wrap:anywhere}.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px;color:var(--muted);font-size:11px}.tag{background:#f0f2f3;border-radius:6px;padding:3px 6px}.tag.work{background:#eaf1fb;color:#355b91}.tag.personal{background:#f8efe3;color:#8b5b21}.tag.high{background:#faeaea;color:#a33b3b}.late{color:var(--red);font-weight:600}.actions{display:flex;gap:5px}.iconbtn{border:0;background:transparent;color:var(--muted);font-size:17px;padding:3px 5px}
-.empty{background:#fff;border:1px dashed #d7dce0;border-radius:14px;padding:28px 15px;text-align:center;color:var(--muted);font-size:14px}
+.choicegroup{display:flex;gap:7px;margin-top:6px}.settingsrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.settingitem{background:#f7f8f8;border-radius:11px;padding:10px}.settingitem label{margin:0 0 6px}.suggestion{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.suggestion+.suggestion{margin-top:8px}.suggestiontitle{font-weight:650;font-size:14px}.suggestionreason{font-size:11px;color:var(--muted);margin-top:5px}.gapbuttons{display:flex;gap:8px}.gapbuttons button{flex:1}.choice{flex:1;border:1px solid #dfe3e6;background:#fff;border-radius:10px;padding:10px 6px;font-size:13px;color:var(--ink);font-weight:600}.choice.selected{background:var(--green);border-color:var(--green);color:#fff}.fieldlabel{display:block;font-size:12px;color:var(--muted);margin:13px 0 5px}.empty{background:#fff;border:1px dashed #d7dce0;border-radius:14px;padding:28px 15px;text-align:center;color:var(--muted);font-size:14px}
 .primary{background:var(--green);color:#fff;border:0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:600;width:100%}.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin:16px 0}.panel h3{font-size:15px;margin:0 0 12px}
 label{display:block;font-size:12px;color:var(--muted);margin:11px 0 5px}input,select,textarea{width:100%;border:1px solid #dfe3e6;border-radius:10px;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}textarea{min-height:72px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formbuttons{display:flex;gap:8px;margin-top:15px}.formbuttons button{flex:1}
 .backuptext{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 10px}.backupactions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.notice{font-size:12px;color:var(--muted);line-height:1.55;margin-top:12px}
 footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font-size:11px;text-align:center}
-.hidden{display:none!important}
+.hidden{display:none!important}.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:7px}.daygrid.monthdays{grid-template-columns:repeat(7,1fr)}.daypick{border:1px solid #dfe3e6;background:#fff;border-radius:9px;padding:9px 0;font-size:13px;color:var(--ink)}.daypick.selected{background:var(--green);border-color:var(--green);color:#fff}.repeathelp{font-size:11px;color:var(--muted);margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -40,6 +40,15 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  </div>
  <div class="sectionhead"><h2 id="listTitle">タスク一覧</h2><span class="count" id="listCount"></span></div>
  <div class="tasklist" id="taskList"></div>
+ <section class="panel" id="gapPanel">
+  <h3>隙間時間にできること</h3>
+  <p class="backuptext">今ある時間に合わせて、取り組める未完了タスクを提案します。</p>
+  <div class="gapbuttons">
+   <button type="button" class="chip active" data-gap="short">短い隙間時間</button>
+   <button type="button" class="chip" data-gap="medium">中くらいの隙間時間</button>
+  </div>
+  <div id="suggestions" style="margin-top:10px"></div>
+ </section>
  <section class="panel" id="editor">
   <h3 id="formTitle">＋ タスクを追加</h3>
   <form id="taskForm">
@@ -48,11 +57,38 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
    <label for="detail">メモ（任意）</label><textarea id="detail" maxlength="1000" placeholder="補足や確認事項など"></textarea>
    <div class="grid2">
     <div><label for="category">分類</label><select id="category"><option value="work">仕事</option><option value="personal">プライベート</option></select></div>
-    <div><label for="priority">優先順位</label><select id="priority"><option value="high">高</option><option value="medium" selected>中</option><option value="low">低</option></select></div>
+    <div><span class="fieldlabel">重要度</span><div class="choicegroup" data-choice="importance">
+      <button type="button" class="choice" data-value="high">高</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="low">低</button>
+    </div><input type="hidden" id="importance" value="medium"></div>
    </div>
+   <span class="fieldlabel">時間（作業にかかる目安）</span>
+   <div class="choicegroup" data-choice="duration">
+    <button type="button" class="choice" data-value="short">短</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="long">長</button>
+   </div><input type="hidden" id="duration" value="medium">
+   <span class="fieldlabel">緊急度</span>
+   <div class="choicegroup" data-choice="urgency">
+    <button type="button" class="choice" data-value="high">高</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="low">低</button>
+   </div><input type="hidden" id="urgency" value="medium">
+   <span class="fieldlabel">繰り返し</span>
+   <div class="choicegroup" data-choice="repeat">
+    <button type="button" class="choice selected" data-value="none">なし</button><button type="button" class="choice" data-value="daily">毎日</button><button type="button" class="choice" data-value="weekly">毎週</button><button type="button" class="choice" data-value="monthly">毎月</button>
+   </div><input type="hidden" id="repeat" value="none">
+   <div id="weeklyOptions" class="hidden"><span class="fieldlabel">毎週繰り返す曜日（複数選択可）</span><div class="daygrid" id="weekdayPicks"><button type="button" class="daypick" data-multi="weekday" data-value="0">日</button><button type="button" class="daypick" data-multi="weekday" data-value="1">月</button><button type="button" class="daypick" data-multi="weekday" data-value="2">火</button><button type="button" class="daypick" data-multi="weekday" data-value="3">水</button><button type="button" class="daypick" data-multi="weekday" data-value="4">木</button><button type="button" class="daypick" data-multi="weekday" data-value="5">金</button><button type="button" class="daypick" data-multi="weekday" data-value="6">土</button></div><p class="repeathelp">選んだ曜日ごとに、次の予定日を自動で作成します。</p></div>
+   <div id="monthlyOptions" class="hidden"><span class="fieldlabel">毎月繰り返す日（複数選択可）</span><div class="daygrid monthdays" id="monthdayPicks"><button type="button" class="daypick" data-multi="monthday" data-value="1">1</button><button type="button" class="daypick" data-multi="monthday" data-value="2">2</button><button type="button" class="daypick" data-multi="monthday" data-value="3">3</button><button type="button" class="daypick" data-multi="monthday" data-value="4">4</button><button type="button" class="daypick" data-multi="monthday" data-value="5">5</button><button type="button" class="daypick" data-multi="monthday" data-value="6">6</button><button type="button" class="daypick" data-multi="monthday" data-value="7">7</button><button type="button" class="daypick" data-multi="monthday" data-value="8">8</button><button type="button" class="daypick" data-multi="monthday" data-value="9">9</button><button type="button" class="daypick" data-multi="monthday" data-value="10">10</button><button type="button" class="daypick" data-multi="monthday" data-value="11">11</button><button type="button" class="daypick" data-multi="monthday" data-value="12">12</button><button type="button" class="daypick" data-multi="monthday" data-value="13">13</button><button type="button" class="daypick" data-multi="monthday" data-value="14">14</button><button type="button" class="daypick" data-multi="monthday" data-value="15">15</button><button type="button" class="daypick" data-multi="monthday" data-value="16">16</button><button type="button" class="daypick" data-multi="monthday" data-value="17">17</button><button type="button" class="daypick" data-multi="monthday" data-value="18">18</button><button type="button" class="daypick" data-multi="monthday" data-value="19">19</button><button type="button" class="daypick" data-multi="monthday" data-value="20">20</button><button type="button" class="daypick" data-multi="monthday" data-value="21">21</button><button type="button" class="daypick" data-multi="monthday" data-value="22">22</button><button type="button" class="daypick" data-multi="monthday" data-value="23">23</button><button type="button" class="daypick" data-multi="monthday" data-value="24">24</button><button type="button" class="daypick" data-multi="monthday" data-value="25">25</button><button type="button" class="daypick" data-multi="monthday" data-value="26">26</button><button type="button" class="daypick" data-multi="monthday" data-value="27">27</button><button type="button" class="daypick" data-multi="monthday" data-value="28">28</button><button type="button" class="daypick" data-multi="monthday" data-value="29">29</button><button type="button" class="daypick" data-multi="monthday" data-value="30">30</button><button type="button" class="daypick" data-multi="monthday" data-value="31">31</button></div><p class="repeathelp">例：5日と20日を選択。該当日がない月は月末日に繰り上げます。</p></div>
    <label for="due">期限</label><input type="date" id="due">
    <div class="formbuttons"><button class="primary" type="submit" id="saveBtn">保存する</button><button class="secondary hidden" type="button" id="cancelEdit">編集をやめる</button></div>
   </form>
+ </section>
+ <section class="panel" id="settingsPanel">
+  <h3>設定</h3>
+  <p class="backuptext">新しいタスクを追加するときに最初から選ばれている値を設定できます。登録済みタスクには影響しません。</p>
+  <div class="settingsrow">
+   <div class="settingitem"><label>重要度の初期値</label><div class="choicegroup" data-setting="importance"><button type="button" class="choice" data-value="high">高</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="low">低</button></div></div>
+   <div class="settingitem"><label>時間の初期値</label><div class="choicegroup" data-setting="duration"><button type="button" class="choice" data-value="short">短</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="long">長</button></div></div>
+   <div class="settingitem"><label>緊急度の初期値</label><div class="choicegroup" data-setting="urgency"><button type="button" class="choice" data-value="high">高</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="low">低</button></div></div>
+   <div class="settingitem"><label>繰り返しの初期値</label><div class="choicegroup" data-setting="repeat"><button type="button" class="choice" data-value="none">なし</button><button type="button" class="choice" data-value="daily">毎日</button><button type="button" class="choice" data-value="weekly">毎週</button><button type="button" class="choice" data-value="monthly">毎月</button></div></div>
+  </div>
+  <p class="notice">設定はこのiPhoneのブラウザに保存されます。</p>
  </section>
  <section class="panel">
   <h3>データのバックアップ</h3>
@@ -71,6 +107,10 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  const KEY='mytask_v1_tasks';
  let tasks=[];
  let filter='all';
+ let gapMode='short';
+ const SETTINGS_KEY='mytask_v2_settings';
+ let settings={importance:'medium',duration:'medium',urgency:'medium',repeat:'none'};
+ try{settings={...settings,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')}}catch(e){}
  const $=id=>document.getElementById(id);
  const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
  const safeLoad=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
@@ -97,26 +137,84 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   $('taskList').innerHTML=shown.length?shown.map(x=>{
    const late=!x.done&&x.due&&x.due<t;
    const p={high:'高',medium:'中',low:'低'}[x.priority]||'中';
+   const u={high:'高',medium:'中',low:'低'}[x.urgency]||'中';
+   const d={short:'短',medium:'中',long:'長'}[x.duration]||'中';
+   const r={daily:'毎日',weekly:'毎週'+(x.repeatDays?.length?'（'+x.repeatDays.map(n=>'日月火水木金土'[n]).join('・')+'）':''),monthly:'毎月'+(x.repeatDays?.length?'（'+x.repeatDays.join('・')+'日）':'')}[x.repeat]||'';
    return `<article class="task ${x.done?'done':''}">
     <input class="check" type="checkbox" data-action="toggle" data-id="${x.id}" ${x.done?'checked':''} aria-label="完了">
     <div><div class="tasktitle">${escapeHtml(x.title)}</div>${x.detail?`<div class="meta">${escapeHtml(x.detail)}</div>`:''}
-     <div class="meta"><span class="tag ${x.category}">${x.category==='work'?'仕事':'プライベート'}</span><span class="tag ${x.priority}">優先度：${p}</span><span class="${late?'late':''}">${x.due?(late?'期限超過 · ':'期限 · ')+dateLabel(x.due):'期限なし'}</span></div>
+     <div class="meta"><span class="tag ${x.category}">${x.category==='work'?'仕事':'プライベート'}</span><span class="tag ${x.priority}">重要度：${p}</span><span class="tag">時間：${d}</span><span class="tag ${x.urgency==='high'?'high':''}">緊急：${u}</span>${r?`<span class="tag">↻ ${r}</span>`:''}<span class="${late?'late':''}">${x.due?(late?'期限超過 · ':'期限 · ')+dateLabel(x.due):'期限なし'}</span></div>
     </div><div class="actions"><button class="iconbtn" data-action="edit" data-id="${x.id}" aria-label="編集">✎</button><button class="iconbtn" data-action="delete" data-id="${x.id}" aria-label="削除">×</button></div>
    </article>`;
   }).join(''):'<div class="empty">表示するタスクはありません。<br>新しいタスクを追加してみましょう。</div>';
-  document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+  document.querySelectorAll('#filters .chip').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+  renderSuggestions();
+ };
+ const renderSuggestions=()=>{
+  document.querySelectorAll('[data-gap]').forEach(b=>b.classList.toggle('active',b.dataset.gap===gapMode));
+  const candidates=tasks.filter(x=>!x.done && (gapMode==='short'?x.duration==='short':(x.duration==='short'||x.duration==='medium')));
+  const todayStr=today();
+  const score=x=>(x.urgency==='high'?40:x.urgency==='medium'?20:0)+(x.priority==='high'?30:x.priority==='medium'?15:0)+(x.due&&x.due<=todayStr?35:x.due&&x.due<=new Date(Date.now()+86400000*2).toISOString().slice(0,10)?15:0);
+  candidates.sort((a,b)=>score(b)-score(a)||(a.due||'9999').localeCompare(b.due||'9999'));
+  $('suggestions').innerHTML=candidates.length?candidates.slice(0,5).map(x=>`<div class="suggestion"><div class="suggestiontitle">${escapeHtml(x.title)}</div><div class="suggestionreason">${x.urgency==='high'?'緊急度：高 · ':''}${x.priority==='high'?'重要度：高 · ':''}${x.due?'期限：'+dateLabel(x.due):'期限なし'}</div></div>`).join(''):'<div class="empty">この隙間時間に合うタスクはありません。<br>時間「短」または「中」のタスクを登録してください。</div>';
+ };
+ const setChoice=(name,value)=>{
+  const input=$(name);if(input)input.value=value;
+  const group=document.querySelector(`[data-choice="${name}"]`);
+  if(group)group.querySelectorAll('.choice').forEach(b=>b.classList.toggle('selected',b.dataset.value===value));
+ };
+ const fmtDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const selectedMulti=name=>[...document.querySelectorAll(`[data-multi="${name}"].selected`)].map(b=>Number(b.dataset.value));
+ const setMulti=(name,values)=>document.querySelectorAll(`[data-multi="${name}"]`).forEach(b=>b.classList.toggle('selected',(values||[]).map(Number).includes(Number(b.dataset.value))));
+ const updateRepeatOptions=(seed=false)=>{
+  const r=$('repeat').value, base=$('due').value||today(), dt=new Date(base+'T00:00:00');
+  $('weeklyOptions').classList.toggle('hidden',r!=='weekly');$('monthlyOptions').classList.toggle('hidden',r!=='monthly');
+  if(seed&&r==='weekly'&&!selectedMulti('weekday').length)setMulti('weekday',[dt.getDay()]);
+  if(seed&&r==='monthly'&&!selectedMulti('monthday').length)setMulti('monthday',[dt.getDate()]);
+ };
+ const nextDue=(x)=>{
+  const s=x.due||today(), [y,m,d]=s.split('-').map(Number);let next;
+  if(x.repeat==='daily')return fmtDate(new Date(y,m-1,d+1));
+  if(x.repeat==='weekly'){
+   const days=(x.repeatDays&&x.repeatDays.length?x.repeatDays:[new Date(s+'T00:00:00').getDay()]).map(Number).sort((a,b)=>a-b);
+   for(let offset=1;offset<=7;offset++){const cand=new Date(y,m-1,d+offset);if(days.includes(cand.getDay()))return fmtDate(cand)}
+  }
+  if(x.repeat==='monthly'){
+   const days=(x.repeatDays&&x.repeatDays.length?x.repeatDays:[d]).map(Number).sort((a,b)=>a-b);
+   for(let offset=0;offset<24;offset++){
+    const monthIndex=(m-1)+offset, yy=y+Math.floor(monthIndex/12), mm=monthIndex%12;
+    const last=new Date(yy,mm+1,0).getDate();
+    for(const day of days){const candidate=new Date(yy,mm,Math.min(day,last));if(fmtDate(candidate)>s)return fmtDate(candidate)}
+   }
+  }
+  return fmtDate(new Date(y,m-1,d+1));
  };
  const resetForm=()=>{
-  $('taskForm').reset();$('taskId').value='';$('formTitle').textContent='＋ タスクを追加';$('saveBtn').textContent='保存する';$('cancelEdit').classList.add('hidden');$('priority').value='medium';
+  $('taskForm').reset();$('taskId').value='';$('formTitle').textContent='＋ タスクを追加';$('saveBtn').textContent='保存する';$('cancelEdit').classList.add('hidden');
+  setChoice('importance',settings.importance);setChoice('duration',settings.duration);setChoice('urgency',settings.urgency);setChoice('repeat',settings.repeat);setMulti('weekday',[]);setMulti('monthday',[]);updateRepeatOptions(true);
  };
  $('todayLabel').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
- tasks=safeLoad();render();
+ tasks=safeLoad().map(x=>({...x,priority:['high','medium','low'].includes(x.priority)?x.priority:'medium',urgency:['high','medium','low'].includes(x.urgency)?x.urgency:'medium',duration:['short','medium','long'].includes(x.duration)?x.duration:'medium',repeat:['daily','weekly','monthly'].includes(x.repeat)?x.repeat:'none',repeatDays:Array.isArray(x.repeatDays)?x.repeatDays:[]}));render();resetForm();
  $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;render()});
+ document.querySelectorAll('[data-choice]').forEach(group=>{
+  group.addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;setChoice(group.dataset.choice,b.dataset.value)});
+ });
+ document.querySelector('[data-choice=repeat]').addEventListener('click',()=>updateRepeatOptions(true));
+ document.querySelectorAll('[data-multi]').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('selected')));
+ $('due').addEventListener('change',()=>updateRepeatOptions(true));
+ document.querySelectorAll('[data-setting]').forEach(group=>{
+  const key=group.dataset.setting;
+  group.querySelectorAll('.choice').forEach(b=>b.classList.toggle('selected',b.dataset.value===settings[key]));
+  group.addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;settings[key]=b.dataset.value;localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));group.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x===b));});
+ });
+ document.querySelectorAll('[data-gap]').forEach(b=>b.addEventListener('click',()=>{gapMode=b.dataset.gap;renderSuggestions()}));
  $('taskForm').addEventListener('submit',e=>{
   e.preventDefault();const title=$('title').value.trim();if(!title)return;
   const id=$('taskId').value;
   const old=tasks.find(x=>x.id===id);
-  const item={id:id||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())+Math.random()),title,detail:$('detail').value.trim(),category:$('category').value,priority:$('priority').value,due:$('due').value,done:old?old.done:false,created:old?old.created:Date.now(),updated:Date.now()};
+  if($('repeat').value==='weekly'&&!selectedMulti('weekday').length){alert('繰り返す曜日を1つ以上選んでください。');return}
+  if($('repeat').value==='monthly'&&!selectedMulti('monthday').length){alert('繰り返す日を1つ以上選んでください。');return}
+  const item={id:id||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())+Math.random()),title,detail:$('detail').value.trim(),category:$('category').value,priority:$('importance').value,urgency:$('urgency').value,duration:$('duration').value,repeat:$('repeat').value,repeatDays:$('repeat').value==='weekly'?selectedMulti('weekday'):$('repeat').value==='monthly'?selectedMulti('monthday'):[],due:$('due').value,done:old?old.done:false,created:old?old.created:Date.now(),updated:Date.now()};
   if(old)tasks=tasks.map(x=>x.id===id?item:x);else tasks.push(item);
   if(save()){resetForm();render();$('taskList').scrollIntoView({behavior:'smooth',block:'start'})}
  });
@@ -124,17 +222,25 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  $('taskList').addEventListener('click',e=>{
   const b=e.target.closest('[data-action]');if(!b)return;const x=tasks.find(t=>t.id===b.dataset.id);if(!x)return;
   if(b.dataset.action==='edit'){
-   $('taskId').value=x.id;$('title').value=x.title;$('detail').value=x.detail||'';$('category').value=x.category;$('priority').value=x.priority;$('due').value=x.due||'';
+   $('taskId').value=x.id;$('title').value=x.title;$('detail').value=x.detail||'';$('category').value=x.category;$('due').value=x.due||'';
+   setChoice('importance',x.priority||'medium');setChoice('duration',x.duration||'medium');setChoice('urgency',x.urgency||'medium');setChoice('repeat',x.repeat||'none');setMulti('weekday',x.repeat==='weekly'?(x.repeatDays||[]):[]);setMulti('monthday',x.repeat==='monthly'?(x.repeatDays||[]):[]);updateRepeatOptions(false);
    $('formTitle').textContent='タスクを編集';$('saveBtn').textContent='変更を保存';$('cancelEdit').classList.remove('hidden');$('editor').scrollIntoView({behavior:'smooth'});
   }else if(b.dataset.action==='delete'){
    if(confirm('「'+x.title+'」を削除しますか？')){tasks=tasks.filter(t=>t.id!==x.id);save();render()}
   }
  });
  $('taskList').addEventListener('change',e=>{
-  if(e.target.dataset.action!=='toggle')return;const x=tasks.find(t=>t.id===e.target.dataset.id);if(!x)return;x.done=e.target.checked;x.updated=Date.now();save();render();
+  if(e.target.dataset.action!=='toggle')return;
+  const x=tasks.find(t=>t.id===e.target.dataset.id);if(!x)return;
+  const wasDone=x.done;x.done=e.target.checked;x.updated=Date.now();
+  if(!wasDone&&x.done&&x.repeat&&x.repeat!=='none'){
+   const next={...x,id:((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())+Math.random()),due:nextDue(x),done:false,created:Date.now(),updated:Date.now()};
+   tasks.push(next);
+  }
+  save();render();
  });
  $('exportBtn').addEventListener('click',()=>{
-  const payload={app:'MY TASK',version:1,exportedAt:new Date().toISOString(),tasks};
+  const payload={app:'MY TASK',version:2,exportedAt:new Date().toISOString(),settings,tasks};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-task-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
   alert('バックアップファイルを作成しました。共有メニューから「ファイルに保存」を選び、iCloud Driveに保存してください。');
@@ -146,7 +252,8 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
    const data=JSON.parse(await file.text());const incoming=Array.isArray(data)?data:data.tasks;
    if(!Array.isArray(incoming)||!incoming.every(x=>x&&typeof x.title==='string'&&x.id))throw new Error('形式が違います');
    if(!confirm('現在のタスク '+tasks.length+' 件を、バックアップ '+incoming.length+' 件で置き換えます。よろしいですか？'))return;
-   tasks=incoming.map(x=>({id:String(x.id),title:String(x.title),detail:String(x.detail||''),category:x.category==='personal'?'personal':'work',priority:['high','medium','low'].includes(x.priority)?x.priority:'medium',due:String(x.due||''),done:!!x.done,created:Number(x.created)||Date.now(),updated:Number(x.updated)||Date.now()}));
+   tasks=incoming.map(x=>({id:String(x.id),title:String(x.title),detail:String(x.detail||''),category:x.category==='personal'?'personal':'work',priority:['high','medium','low'].includes(x.priority)?x.priority:'medium',urgency:['high','medium','low'].includes(x.urgency)?x.urgency:'medium',duration:['short','medium','long'].includes(x.duration)?x.duration:'medium',repeat:['daily','weekly','monthly'].includes(x.repeat)?x.repeat:'none',repeatDays:Array.isArray(x.repeatDays)?x.repeatDays:[],due:String(x.due||''),done:!!x.done,created:Number(x.created)||Date.now(),updated:Number(x.updated)||Date.now()}));
+   if(data.settings){settings={...settings,...data.settings};localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));document.querySelectorAll('[data-setting]').forEach(g=>g.querySelectorAll('.choice').forEach(b=>b.classList.toggle('selected',b.dataset.value===settings[g.dataset.setting])));}
    if(save()){resetForm();filter='all';render();alert('復元しました。')}
   }catch(err){alert('バックアップを読み込めませんでした。MY TASKのJSONファイルを選択してください。')}
   finally{e.target.value=''}
