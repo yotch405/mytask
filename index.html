@@ -8,11 +8,11 @@
 <style>
 :root{--bg:#f6f7f8;--card:#fff;--ink:#20252b;--muted:#737b84;--line:#e6e9ec;--green:#246b55;--green2:#e8f2ee;--red:#c34c4c;--amber:#a66a13}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom));}
-header{padding:22px 18px 14px;max-width:720px;margin:auto}h1{font-size:27px;margin:0 0 4px;letter-spacing:-.5px}.sub{color:var(--muted);font-size:13px}
-main{max-width:720px;margin:auto;padding:0 14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:8px 0 16px}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+header{padding:18px 14px 12px;max-width:720px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.headleft{min-width:105px}.headnav{display:flex;gap:6px;align-items:center}.headnav button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 10px;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}.headnav button.active{background:var(--green);border-color:var(--green);color:#fff}h1{font-size:27px;margin:0 0 4px;letter-spacing:-.5px}.sub{color:var(--muted);font-size:13px}
+main{max-width:720px;margin:auto;padding:0 14px}.stats{display:flex;justify-content:flex-end;gap:7px;margin:2px 0 10px}.stat{display:flex;align-items:baseline;gap:4px;background:transparent;border:0;border-radius:0;padding:2px 5px}.stat b{display:inline;font-size:13px;font-weight:700;color:#4d5963}.stat span{font-size:10px;color:var(--muted)}
 .toolbar{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px;font-size:13px;white-space:nowrap;color:var(--ink)}.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:10px 2px}.sectionhead h2{font-size:16px;margin:0}.count{font-size:12px;color:var(--muted)}
-.tasklist{display:grid;gap:9px}.task{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:start}.task.done{opacity:.58}.task.done .tasktitle{text-decoration:line-through}.check{width:21px;height:21px;accent-color:var(--green);margin:2px 0 0}.tasktitle{font-weight:600;font-size:15px;line-height:1.4;overflow-wrap:anywhere}.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px;color:var(--muted);font-size:11px}.tag{background:#f0f2f3;border-radius:6px;padding:3px 6px}.tag.work{background:#eaf1fb;color:#355b91}.tag.personal{background:#f8efe3;color:#8b5b21}.tag.high{background:#faeaea;color:#a33b3b}.late{color:var(--red);font-weight:600}.actions{display:flex;gap:5px}.iconbtn{border:0;background:transparent;color:var(--muted);font-size:17px;padding:3px 5px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 10px;padding-bottom:7px;border-bottom:1px solid var(--line)}.sectionhead h2{font-size:18px;margin:0;font-weight:750;letter-spacing:.01em}.count{font-size:11px;color:var(--muted)}
+.tasklist{display:grid;gap:8px}.task{background:#fff;border:1px solid #dfe4e7;border-left:4px solid #8aa99c;border-radius:12px;padding:13px 11px;display:grid;grid-template-columns:25px minmax(0,1fr) auto;gap:9px;align-items:start;box-shadow:0 1px 2px rgba(25,40,35,.04)}.task.done{opacity:.58;border-left-color:#c7ceca}.task.done .tasktitle{text-decoration:line-through}.check{width:22px;height:22px;accent-color:var(--green);margin:2px 0 0}.tasktitle{font-weight:700;font-size:16px;line-height:1.45;overflow-wrap:anywhere;color:#202a30}.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;color:#66717a;font-size:11px;line-height:1.5}.taskdue{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:#405b50}.taskdue.late{color:var(--red);background:#fff0f0;padding:3px 7px;border-radius:6px}.task.done .taskdue{color:var(--muted)}.tag{background:#f0f2f3;border-radius:6px;padding:3px 6px}.tag.work{background:#eaf1fb;color:#355b91}.tag.personal{background:#f8efe3;color:#8b5b21}.tag.high{background:#faeaea;color:#a33b3b}.late{color:var(--red);font-weight:600}.actions{display:flex;gap:5px}.iconbtn{border:0;background:transparent;color:var(--muted);font-size:17px;padding:3px 5px}
 .choicegroup{display:flex;gap:7px;margin-top:6px}.settingsrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.settingitem{background:#f7f8f8;border-radius:11px;padding:10px}.settingitem label{margin:0 0 6px}.suggestion{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.suggestion+.suggestion{margin-top:8px}.suggestiontitle{font-weight:650;font-size:14px}.suggestionreason{font-size:11px;color:var(--muted);margin-top:5px}.gapbuttons{display:flex;gap:8px}.gapbuttons button{flex:1}.choice{flex:1;border:1px solid #dfe3e6;background:#fff;border-radius:10px;padding:10px 6px;font-size:13px;color:var(--ink);font-weight:600}.choice.selected{background:var(--green);border-color:var(--green);color:#fff}.fieldlabel{display:block;font-size:12px;color:var(--muted);margin:13px 0 5px}.empty{background:#fff;border:1px dashed #d7dce0;border-radius:14px;padding:28px 15px;text-align:center;color:var(--muted);font-size:14px}
 .primary{background:var(--green);color:#fff;border:0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:600;width:100%}.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin:16px 0}.panel h3{font-size:15px;margin:0 0 12px}
@@ -23,7 +23,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
 </style>
 </head>
 <body>
-<header><h1>MY TASK</h1><div class="sub" id="todayLabel"></div></header>
+<header><div class="headleft"><h1>MY TASK</h1><div class="sub" id="todayLabel"></div></div><nav class="headnav" aria-label="メニュー"><button type="button" id="navAdd">＋ 登録</button><button type="button" id="navGap">隙間時間</button><button type="button" id="navSettings">設定</button></nav></header>
 <main>
  <div class="stats">
   <div class="stat"><b id="remaining">0</b><span>未完了</span></div>
@@ -40,7 +40,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  </div>
  <div class="sectionhead"><h2 id="listTitle">タスク一覧</h2><span class="count" id="listCount"></span></div>
  <div class="tasklist" id="taskList"></div>
- <section class="panel" id="gapPanel">
+ <section class="panel hidden" id="gapPanel">
   <h3>隙間時間にできること</h3>
   <p class="backuptext">今ある時間に合わせて、取り組める未完了タスクを提案します。</p>
   <div class="gapbuttons">
@@ -49,7 +49,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   </div>
   <div id="suggestions" style="margin-top:10px"></div>
  </section>
- <section class="panel" id="editor">
+ <section class="panel hidden" id="editor">
   <h3 id="formTitle">＋ タスクを追加</h3>
   <form id="taskForm">
    <input type="hidden" id="taskId">
@@ -79,7 +79,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
    <div class="formbuttons"><button class="primary" type="submit" id="saveBtn">保存する</button><button class="secondary hidden" type="button" id="cancelEdit">編集をやめる</button></div>
   </form>
  </section>
- <section class="panel" id="settingsPanel">
+ <section class="panel hidden" id="settingsPanel">
   <h3>設定</h3>
   <p class="backuptext">新しいタスクを追加するときに最初から選ばれている値を設定できます。登録済みタスクには影響しません。</p>
   <div class="settingsrow">
@@ -90,7 +90,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   </div>
   <p class="notice">設定はこのiPhoneのブラウザに保存されます。</p>
  </section>
- <section class="panel">
+ <section class="panel hidden" id="backupPanel">
   <h3>データのバックアップ</h3>
   <p class="backuptext">バックアップファイルをiCloud Driveに保存できます。復元すると、現在のタスクはバックアップ内容に置き換わります。</p>
   <div class="backupactions">
@@ -112,6 +112,17 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  let settings={importance:'medium',duration:'medium',urgency:'medium',repeat:'none'};
  try{settings={...settings,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')}}catch(e){}
  const $=id=>document.getElementById(id);
+ const showView=view=>{
+  $('editor').classList.toggle('hidden',view!=='add');
+  $('gapPanel').classList.toggle('hidden',view!=='gap');
+  $('settingsPanel').classList.toggle('hidden',view!=='settings');
+  $('backupPanel').classList.toggle('hidden',view!=='settings');
+  document.querySelectorAll('.headnav button').forEach(b=>b.classList.toggle('active',b.id===(view==='add'?'navAdd':view==='gap'?'navGap':view==='settings'?'navSettings':'')));
+  if(view!=='list'){const target=view==='add'?'editor':view==='gap'?'gapPanel':'settingsPanel';$(target).scrollIntoView({behavior:'smooth',block:'start'});}
+ };
+ $('navAdd').addEventListener('click',()=>{resetForm();showView('add')});
+ $('navGap').addEventListener('click',()=>showView('gap'));
+ $('navSettings').addEventListener('click',()=>showView('settings'));
  const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
  const safeLoad=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(tasks));return true}catch(e){alert('保存できませんでした。ブラウザの空き容量や設定を確認してください。');return false}};
@@ -143,7 +154,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
    return `<article class="task ${x.done?'done':''}">
     <input class="check" type="checkbox" data-action="toggle" data-id="${x.id}" ${x.done?'checked':''} aria-label="完了">
     <div><div class="tasktitle">${escapeHtml(x.title)}</div>${x.detail?`<div class="meta">${escapeHtml(x.detail)}</div>`:''}
-     <div class="meta"><span class="tag ${x.category}">${x.category==='work'?'仕事':'プライベート'}</span><span class="tag ${x.priority}">重要度：${p}</span><span class="tag">時間：${d}</span><span class="tag ${x.urgency==='high'?'high':''}">緊急：${u}</span>${r?`<span class="tag">↻ ${r}</span>`:''}<span class="${late?'late':''}">${x.due?(late?'期限超過 · ':'期限 · ')+dateLabel(x.due):'期限なし'}</span></div>
+     <div class="meta"><span class="tag ${x.category}">${x.category==='work'?'仕事':'プライベート'}</span><span class="tag ${x.priority}">重要度 ${p}</span><span class="tag">時間 ${d}</span><span class="tag ${x.urgency==='high'?'high':''}">緊急度 ${u}</span>${r?`<span class="tag">↻ ${r}</span>`:''}</div><div class="taskdue ${late?'late':''}">${x.due?(late?'期限超過　':'期限　')+dateLabel(x.due):'期限なし'}</div>
     </div><div class="actions"><button class="iconbtn" data-action="edit" data-id="${x.id}" aria-label="編集">✎</button><button class="iconbtn" data-action="delete" data-id="${x.id}" aria-label="削除">×</button></div>
    </article>`;
   }).join(''):'<div class="empty">表示するタスクはありません。<br>新しいタスクを追加してみましょう。</div>';
@@ -194,7 +205,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   setChoice('importance',settings.importance);setChoice('duration',settings.duration);setChoice('urgency',settings.urgency);setChoice('repeat',settings.repeat);setMulti('weekday',[]);setMulti('monthday',[]);updateRepeatOptions(true);
  };
  $('todayLabel').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
- tasks=safeLoad().map(x=>({...x,priority:['high','medium','low'].includes(x.priority)?x.priority:'medium',urgency:['high','medium','low'].includes(x.urgency)?x.urgency:'medium',duration:['short','medium','long'].includes(x.duration)?x.duration:'medium',repeat:['daily','weekly','monthly'].includes(x.repeat)?x.repeat:'none',repeatDays:Array.isArray(x.repeatDays)?x.repeatDays:[]}));render();resetForm();
+ tasks=safeLoad().map(x=>({...x,priority:['high','medium','low'].includes(x.priority)?x.priority:'medium',urgency:['high','medium','low'].includes(x.urgency)?x.urgency:'medium',duration:['short','medium','long'].includes(x.duration)?x.duration:'medium',repeat:['daily','weekly','monthly'].includes(x.repeat)?x.repeat:'none',repeatDays:Array.isArray(x.repeatDays)?x.repeatDays:[]}));render();resetForm();showView('list');
  $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;render()});
  document.querySelectorAll('[data-choice]').forEach(group=>{
   group.addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;setChoice(group.dataset.choice,b.dataset.value)});
@@ -216,15 +227,15 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   if($('repeat').value==='monthly'&&!selectedMulti('monthday').length){alert('繰り返す日を1つ以上選んでください。');return}
   const item={id:id||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())+Math.random()),title,detail:$('detail').value.trim(),category:$('category').value,priority:$('importance').value,urgency:$('urgency').value,duration:$('duration').value,repeat:$('repeat').value,repeatDays:$('repeat').value==='weekly'?selectedMulti('weekday'):$('repeat').value==='monthly'?selectedMulti('monthday'):[],due:$('due').value,done:old?old.done:false,created:old?old.created:Date.now(),updated:Date.now()};
   if(old)tasks=tasks.map(x=>x.id===id?item:x);else tasks.push(item);
-  if(save()){resetForm();render();$('taskList').scrollIntoView({behavior:'smooth',block:'start'})}
+  if(save()){resetForm();render();showView('list');$('taskList').scrollIntoView({behavior:'smooth',block:'start'})}
  });
- $('cancelEdit').addEventListener('click',resetForm);
+ $('cancelEdit').addEventListener('click',()=>{resetForm();showView('list')});
  $('taskList').addEventListener('click',e=>{
   const b=e.target.closest('[data-action]');if(!b)return;const x=tasks.find(t=>t.id===b.dataset.id);if(!x)return;
   if(b.dataset.action==='edit'){
    $('taskId').value=x.id;$('title').value=x.title;$('detail').value=x.detail||'';$('category').value=x.category;$('due').value=x.due||'';
    setChoice('importance',x.priority||'medium');setChoice('duration',x.duration||'medium');setChoice('urgency',x.urgency||'medium');setChoice('repeat',x.repeat||'none');setMulti('weekday',x.repeat==='weekly'?(x.repeatDays||[]):[]);setMulti('monthday',x.repeat==='monthly'?(x.repeatDays||[]):[]);updateRepeatOptions(false);
-   $('formTitle').textContent='タスクを編集';$('saveBtn').textContent='変更を保存';$('cancelEdit').classList.remove('hidden');$('editor').scrollIntoView({behavior:'smooth'});
+   $('formTitle').textContent='タスクを編集';$('saveBtn').textContent='変更を保存';$('cancelEdit').classList.remove('hidden');showView('add');
   }else if(b.dataset.action==='delete'){
    if(confirm('「'+x.title+'」を削除しますか？')){tasks=tasks.filter(t=>t.id!==x.id);save();render()}
   }
