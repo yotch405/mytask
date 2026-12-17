@@ -7,13 +7,13 @@
 <title>MY TASK</title>
 <style>
 :root{--bg:#f6f7f8;--card:#fff;--ink:#20252b;--muted:#737b84;--line:#e6e9ec;--green:#246b55;--green2:#e8f2ee;--red:#c34c4c;--amber:#a66a13}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom));}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(100px + env(safe-area-inset-bottom));}
 header{padding:18px 14px 12px;max-width:720px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.headleft{min-width:105px}.headnav{display:flex;gap:6px;align-items:center}.headnav button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 10px;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}.headnav button.active{background:var(--green);border-color:var(--green);color:#fff}h1{font-size:27px;margin:0 0 4px;letter-spacing:-.5px}.sub{color:var(--muted);font-size:13px}
 main{max-width:720px;margin:auto;padding:0 14px}.stats{display:flex;justify-content:flex-end;gap:7px;margin:2px 0 10px}.stat{display:flex;align-items:baseline;gap:4px;background:transparent;border:0;border-radius:0;padding:2px 5px}.stat b{display:inline;font-size:13px;font-weight:700;color:#4d5963}.stat span{font-size:10px;color:var(--muted)}
 .toolbar{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px;font-size:13px;white-space:nowrap;color:var(--ink)}.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
 .sectionhead{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 10px;padding-bottom:7px;border-bottom:1px solid var(--line)}.sectionhead h2{font-size:18px;margin:0;font-weight:750;letter-spacing:.01em}.count{font-size:11px;color:var(--muted)}
-.tasklist{display:grid;gap:8px}.task{background:#fff;border:1px solid #dfe4e7;border-left:4px solid #8aa99c;border-radius:12px;padding:13px 11px;display:grid;grid-template-columns:25px minmax(0,1fr) auto;gap:9px;align-items:start;box-shadow:0 1px 2px rgba(25,40,35,.04)}.task.done{opacity:.58;border-left-color:#c7ceca}.task.done .tasktitle{text-decoration:line-through}.check{width:22px;height:22px;accent-color:var(--green);margin:2px 0 0}.tasktitle{font-weight:700;font-size:16px;line-height:1.45;overflow-wrap:anywhere;color:#202a30}.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;color:#66717a;font-size:11px;line-height:1.5}.taskdue{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:#405b50}.taskdue.late{color:var(--red);background:#fff0f0;padding:3px 7px;border-radius:6px}.task.done .taskdue{color:var(--muted)}.tag{background:#f0f2f3;border-radius:6px;padding:3px 6px}.tag.work{background:#eaf1fb;color:#355b91}.tag.personal{background:#f8efe3;color:#8b5b21}.tag.high{background:#faeaea;color:#a33b3b}.late{color:var(--red);font-weight:600}.actions{display:flex;gap:5px}.iconbtn{border:0;background:transparent;color:var(--muted);font-size:17px;padding:3px 5px}
-.choicegroup{display:flex;gap:7px;margin-top:6px}.settingsrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.settingitem{background:#f7f8f8;border-radius:11px;padding:10px}.settingitem label{margin:0 0 6px}.suggestion{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.suggestion+.suggestion{margin-top:8px}.suggestiontitle{font-weight:650;font-size:14px}.suggestionreason{font-size:11px;color:var(--muted);margin-top:5px}.gapbuttons{display:flex;gap:8px}.gapbuttons button{flex:1}.choice{flex:1;border:1px solid #dfe3e6;background:#fff;border-radius:10px;padding:10px 6px;font-size:13px;color:var(--ink);font-weight:600}.choice.selected{background:var(--green);border-color:var(--green);color:#fff}.fieldlabel{display:block;font-size:12px;color:var(--muted);margin:13px 0 5px}.empty{background:#fff;border:1px dashed #d7dce0;border-radius:14px;padding:28px 15px;text-align:center;color:var(--muted);font-size:14px}
+.tasklist{display:grid;gap:5px}.task{background:#fff;border:1px solid #dfe4e7;border-left:3px solid #8aa99c;border-radius:9px;padding:7px 8px;display:grid;grid-template-columns:21px minmax(0,1fr) auto;gap:6px;align-items:center;box-shadow:0 1px 2px rgba(25,40,35,.035)}.task.done{opacity:.58;border-left-color:#c7ceca}.task.done .tasktitle{text-decoration:line-through}.check{width:18px;height:18px;accent-color:var(--green);margin:1px 0 0}.taskmain{min-width:0}.tasktop{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}.tasktitle{font-weight:700;font-size:14px;line-height:1.3;overflow-wrap:anywhere;color:#202a30;min-width:0}.meta{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;color:#66717a;font-size:10px;line-height:1.3}.taskdue{display:inline-block;flex:0 0 auto;white-space:nowrap;margin:0;font-size:11px;font-weight:750;color:#315c4a;background:#e8f2ee;padding:3px 6px;border-radius:5px}.taskdue.late{color:var(--red);background:#fff0f0;padding:3px 6px;border-radius:5px}.task.done .taskdue{color:var(--muted);background:#f0f2f3}.tag{background:#f0f2f3;border-radius:5px;padding:2px 5px}.tag.work{background:#eaf1fb;color:#355b91}.tag.personal{background:#f8efe3;color:#8b5b21}.tag.high{background:#faeaea;color:#a33b3b}.late{color:var(--red);font-weight:600}.actions{display:flex;gap:5px}.iconbtn{border:0;background:transparent;color:var(--muted);font-size:17px;padding:3px 5px}
+.choicegroup{display:flex;gap:7px;margin-top:6px}.settingsrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.settingitem{background:#f7f8f8;border-radius:11px;padding:10px}.settingitem label{margin:0 0 6px}.suggestion{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.suggestion+.suggestion{margin-top:8px}.suggestiontitle{font-weight:650;font-size:14px}.suggestionreason{font-size:11px;color:var(--muted);margin-top:5px}.suggestionrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.suggestioncomplete{flex:0 0 auto;border:1px solid var(--green);background:var(--green2);color:var(--green);border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700}.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:100;border:0;border-radius:999px;background:var(--green);color:#fff;padding:15px 21px;font-size:15px;font-weight:750;box-shadow:0 5px 18px rgba(20,60,45,.28);display:flex;align-items:center;gap:7px}.fab:active{transform:scale(.97)}.gapbuttons{display:flex;gap:8px}.gapbuttons button{flex:1}.choice{flex:1;border:1px solid #dfe3e6;background:#fff;border-radius:10px;padding:10px 6px;font-size:13px;color:var(--ink);font-weight:600}.choice.selected{background:var(--green);border-color:var(--green);color:#fff}.fieldlabel{display:block;font-size:12px;color:var(--muted);margin:13px 0 5px}.empty{background:#fff;border:1px dashed #d7dce0;border-radius:14px;padding:28px 15px;text-align:center;color:var(--muted);font-size:14px}
 .primary{background:var(--green);color:#fff;border:0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:600;width:100%}.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin:16px 0}.panel h3{font-size:15px;margin:0 0 12px}
 label{display:block;font-size:12px;color:var(--muted);margin:11px 0 5px}input,select,textarea{width:100%;border:1px solid #dfe3e6;border-radius:10px;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}textarea{min-height:72px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formbuttons{display:flex;gap:8px;margin-top:15px}.formbuttons button{flex:1}
@@ -23,7 +23,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
 </style>
 </head>
 <body>
-<header><div class="headleft"><h1>MY TASK</h1><div class="sub" id="todayLabel"></div></div><nav class="headnav" aria-label="メニュー"><button type="button" id="navAdd">＋ 登録</button><button type="button" id="navGap">隙間時間</button><button type="button" id="navSettings">設定</button></nav></header>
+<header><div class="headleft"><h1>MY TASK</h1><div class="sub" id="todayLabel"></div></div><nav class="headnav" aria-label="メニュー"><button type="button" id="navGap">隙間時間</button><button type="button" id="navSettings">設定</button></nav></header>
 <main>
  <div class="stats">
   <div class="stat"><b id="remaining">0</b><span>未完了</span></div>
@@ -101,6 +101,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   <p class="notice">※この版はiPhone内にデータを保存します。iCloud Driveへの保存は手動です。Safariのサイトデータ消去や端末故障に備え、定期的にバックアップしてください。</p>
  </section>
 </main>
+<button type="button" class="fab" id="floatingAdd"><span aria-hidden="true">＋</span> タスクを登録</button>
 <footer>MY TASK · データはこのiPhoneのブラウザ内に保存されます</footer>
 <script>
 (() => {
@@ -117,16 +118,16 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   $('gapPanel').classList.toggle('hidden',view!=='gap');
   $('settingsPanel').classList.toggle('hidden',view!=='settings');
   $('backupPanel').classList.toggle('hidden',view!=='settings');
-  document.querySelectorAll('.headnav button').forEach(b=>b.classList.toggle('active',b.id===(view==='add'?'navAdd':view==='gap'?'navGap':view==='settings'?'navSettings':'')));
+  document.querySelectorAll('.headnav button').forEach(b=>b.classList.toggle('active',b.id===(view==='gap'?'navGap':view==='settings'?'navSettings':'')));
   if(view!=='list'){const target=view==='add'?'editor':view==='gap'?'gapPanel':'settingsPanel';$(target).scrollIntoView({behavior:'smooth',block:'start'});}
  };
- $('navAdd').addEventListener('click',()=>{resetForm();showView('add')});
+ $('floatingAdd').addEventListener('click',()=>{resetForm();showView('add')});
  $('navGap').addEventListener('click',()=>showView('gap'));
  $('navSettings').addEventListener('click',()=>showView('settings'));
  const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
  const safeLoad=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(tasks));return true}catch(e){alert('保存できませんでした。ブラウザの空き容量や設定を確認してください。');return false}};
- const dateLabel=s=>s?new Date(s+'T00:00:00').toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'}):'期限なし';
+ const dateLabel=s=>s?new Date(s+'T00:00:00').toLocaleDateString('ja-JP',{month:'numeric',day:'numeric',weekday:'short'}):'期限なし';
  const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const render=()=>{
   const t=today(), open=tasks.filter(x=>!x.done);
@@ -153,8 +154,8 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
    const r={daily:'毎日',weekly:'毎週'+(x.repeatDays?.length?'（'+x.repeatDays.map(n=>'日月火水木金土'[n]).join('・')+'）':''),monthly:'毎月'+(x.repeatDays?.length?'（'+x.repeatDays.join('・')+'日）':'')}[x.repeat]||'';
    return `<article class="task ${x.done?'done':''}">
     <input class="check" type="checkbox" data-action="toggle" data-id="${x.id}" ${x.done?'checked':''} aria-label="完了">
-    <div><div class="tasktitle">${escapeHtml(x.title)}</div>${x.detail?`<div class="meta">${escapeHtml(x.detail)}</div>`:''}
-     <div class="meta"><span class="tag ${x.category}">${x.category==='work'?'仕事':'プライベート'}</span><span class="tag ${x.priority}">重要度 ${p}</span><span class="tag">時間 ${d}</span><span class="tag ${x.urgency==='high'?'high':''}">緊急度 ${u}</span>${r?`<span class="tag">↻ ${r}</span>`:''}</div><div class="taskdue ${late?'late':''}">${x.due?(late?'期限超過　':'期限　')+dateLabel(x.due):'期限なし'}</div>
+    <div class="taskmain"><div class="tasktop"><div class="tasktitle">${escapeHtml(x.title)}</div><div class="taskdue ${late?'late':''}">${x.due?(late?'超過 ':'')+dateLabel(x.due):'期限なし'}</div></div>${x.detail?`<div class="meta">${escapeHtml(x.detail)}</div>`:''}
+     <div class="meta"><span class="tag ${x.category}">${x.category==='work'?'仕事':'プライベート'}</span><span class="tag ${x.priority}">重要度 ${p}</span><span class="tag">時間 ${d}</span><span class="tag ${x.urgency==='high'?'high':''}">緊急度 ${u}</span>${r?`<span class="tag">↻ ${r}</span>`:''}</div>
     </div><div class="actions"><button class="iconbtn" data-action="edit" data-id="${x.id}" aria-label="編集">✎</button><button class="iconbtn" data-action="delete" data-id="${x.id}" aria-label="削除">×</button></div>
    </article>`;
   }).join(''):'<div class="empty">表示するタスクはありません。<br>新しいタスクを追加してみましょう。</div>';
@@ -167,7 +168,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   const todayStr=today();
   const score=x=>(x.urgency==='high'?40:x.urgency==='medium'?20:0)+(x.priority==='high'?30:x.priority==='medium'?15:0)+(x.due&&x.due<=todayStr?35:x.due&&x.due<=new Date(Date.now()+86400000*2).toISOString().slice(0,10)?15:0);
   candidates.sort((a,b)=>score(b)-score(a)||(a.due||'9999').localeCompare(b.due||'9999'));
-  $('suggestions').innerHTML=candidates.length?candidates.slice(0,5).map(x=>`<div class="suggestion"><div class="suggestiontitle">${escapeHtml(x.title)}</div><div class="suggestionreason">${x.urgency==='high'?'緊急度：高 · ':''}${x.priority==='high'?'重要度：高 · ':''}${x.due?'期限：'+dateLabel(x.due):'期限なし'}</div></div>`).join(''):'<div class="empty">この隙間時間に合うタスクはありません。<br>時間「短」または「中」のタスクを登録してください。</div>';
+  $('suggestions').innerHTML=candidates.length?candidates.slice(0,5).map(x=>`<div class="suggestion"><div class="suggestionrow"><div><div class="suggestiontitle">${escapeHtml(x.title)}</div><div class="suggestionreason">${x.urgency==='high'?'緊急度：高 · ':''}${x.priority==='high'?'重要度：高 · ':''}${x.due?'期限：'+dateLabel(x.due):'期限なし'}</div></div><button type="button" class="suggestioncomplete" data-gap-complete="${x.id}">完了</button></div></div>`).join(''):'<div class="empty">この隙間時間に合うタスクはありません。<br>時間「短」または「中」のタスクを登録してください。</div>';
  };
  const setChoice=(name,value)=>{
   const input=$(name);if(input)input.value=value;
@@ -240,15 +241,24 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
    if(confirm('「'+x.title+'」を削除しますか？')){tasks=tasks.filter(t=>t.id!==x.id);save();render()}
   }
  });
- $('taskList').addEventListener('change',e=>{
-  if(e.target.dataset.action!=='toggle')return;
-  const x=tasks.find(t=>t.id===e.target.dataset.id);if(!x)return;
-  const wasDone=x.done;x.done=e.target.checked;x.updated=Date.now();
-  if(!wasDone&&x.done&&x.repeat&&x.repeat!=='none'){
+ const completeTask=x=>{
+  if(!x||x.done)return;
+  x.done=true;x.updated=Date.now();
+  if(x.repeat&&x.repeat!=='none'){
    const next={...x,id:((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())+Math.random()),due:nextDue(x),done:false,created:Date.now(),updated:Date.now()};
    tasks.push(next);
   }
   save();render();
+ };
+ $('suggestions').addEventListener('click',e=>{
+  const b=e.target.closest('[data-gap-complete]');if(!b)return;
+  const x=tasks.find(t=>t.id===b.dataset.gapComplete);if(!x)return;
+  completeTask(x);
+ });
+ $('taskList').addEventListener('change',e=>{
+  if(e.target.dataset.action!=='toggle')return;
+  const x=tasks.find(t=>t.id===e.target.dataset.id);if(!x)return;
+  if(e.target.checked)completeTask(x);else{x.done=false;x.updated=Date.now();save();render()}
  });
  $('exportBtn').addEventListener('click',()=>{
   const payload={app:'MY TASK',version:2,exportedAt:new Date().toISOString(),settings,tasks};
