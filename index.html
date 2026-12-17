@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f7f8">
 <title>MY TASK 1.0</title>
 <style>
@@ -22,8 +22,9 @@ main{max-width:720px;margin:auto;padding:0 14px}.stats{display:flex;justify-cont
 #editor h3{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;margin:0 0 5px;padding:0 2px 7px;border-bottom:1px solid var(--line)}
 #taskForm{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 1px 6px}
 #editor label{font-size:11px;margin:7px 0 3px}
-#editor input:not([type=hidden]),#editor select,#editor textarea{padding:7px 9px;border-radius:8px;font-size:14px}
-#editor textarea{min-height:42px;height:42px}
+#editor input:not([type=hidden]),#editor select,#editor textarea{padding:7px 9px;border-radius:8px;font-size:16px}
+#editor textarea{min-height:38px;height:auto;resize:none;overflow:hidden;line-height:1.4;overflow-wrap:anywhere}
+#editor #title{font-weight:600}
 #editor .fieldlabel{font-size:11px;margin:7px 0 3px}
 #editor .choicegroup{gap:5px;margin-top:3px}
 #editor .choice{padding:6px 4px;font-size:12px;border-radius:8px}
@@ -35,6 +36,8 @@ main{max-width:720px;margin:auto;padding:0 14px}.stats{display:flex;justify-cont
 #editor .primary,#editor .secondary{padding:10px 12px;font-size:14px}
 #editorClose{border:0;background:#f0f2f3;border-radius:50%;width:30px;height:30px;font-size:18px;line-height:1;color:var(--muted)}
 body.editing{overflow:hidden}
+body{zoom:var(--z,1)}
+input,select,textarea{font-size:16px}
 /* 登録画面：横スクロール防止・コンパクト化 */
 #editor,#taskForm{overflow-x:hidden}
 #editor *{min-width:0;max-width:100%}
@@ -44,7 +47,7 @@ body.editing{overflow:hidden}
 #editor .optrow .fieldlabel{margin:0;flex:0 0 auto;white-space:nowrap}
 #editor .optrow .choicegroup{margin:0;flex:0 1 auto;justify-content:flex-end;flex-wrap:nowrap}
 #editor .optrow .choice{flex:0 0 auto;min-width:40px;padding:5px 10px}
-#editor{height:auto;max-height:88dvh;min-height:0}
+#editor{height:auto;max-height:calc(88dvh / var(--z,1));min-height:0}
 #editor .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:7px}
 #editor .pair .fieldlabel,#editor .pair label{margin:0 0 3px}
 #editor .pair .choicegroup{margin:0;justify-content:flex-start}
@@ -55,7 +58,7 @@ body.editing{overflow:hidden}
 #editor .optrow label{margin:0}
 #editor .optrow{margin-top:8px}
 #editor .optrow select{width:auto;flex:0 0 auto;padding:6px 28px 6px 10px}
-#repeatSheet{position:fixed;left:0;right:0;bottom:0;z-index:310;width:100%;max-width:720px;max-height:85dvh;margin:0 auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0;box-shadow:0 -8px 28px rgba(20,35,30,.22);display:flex;flex-direction:column;overflow:hidden}
+#repeatSheet{position:fixed;left:0;right:0;bottom:0;z-index:310;width:100%;max-width:720px;max-height:calc(85dvh / var(--z,1));margin:0 auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0;box-shadow:0 -8px 28px rgba(20,35,30,.22);display:flex;flex-direction:column;overflow:hidden}
 #repeatSheet.hidden{display:none!important}
 #repeatSheet h3{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;padding:0 2px 7px;border-bottom:1px solid var(--line)}
 #repeatSheet .sheetbody{overflow-y:auto;overflow-x:hidden;min-height:0}
@@ -101,8 +104,8 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   <h3><span id="formTitle">＋ タスクを追加</span><button type="button" id="editorClose" aria-label="閉じる">×</button></h3>
   <form id="taskForm">
    <input type="hidden" id="taskId">
-   <label for="title">タスク名 *</label><input id="title" maxlength="120" required placeholder="例：営業会議資料を確認する">
-   <label for="detail">メモ（任意）</label><textarea id="detail" maxlength="1000" placeholder="補足や確認事項など"></textarea>
+   <label for="title">タスク名 *</label><textarea id="title" rows="1" maxlength="120" required placeholder="例：営業会議資料を確認する"></textarea>
+   <label for="detail">メモ（任意）</label><textarea id="detail" rows="2" maxlength="1000" placeholder="補足や確認事項など"></textarea>
    <div class="pair">
     <div class="cell"><span class="fieldlabel">時間</span><div class="choicegroup" data-choice="duration"><button type="button" class="choice" data-value="short">短</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="long">長</button></div></div>
     <div class="cell"><span class="fieldlabel">緊急度</span><div class="choicegroup" data-choice="urgency"><button type="button" class="choice" data-value="high">高</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="low">低</button></div></div>
@@ -118,10 +121,11 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  </section>
  <section class="panel hidden" id="settingsPanel">
   <h3>設定</h3>
-  <p class="backuptext">新しいタスクを追加するときの初期値を設定できます。登録済みタスクには影響しません。</p>
+  <p class="backuptext">文字サイズと、新しいタスクを追加するときの初期値を設定できます。初期値は登録済みタスクには影響しません。</p>
   <div class="settingsrow">
    <div class="settingitem"><label>時間の初期値</label><div class="choicegroup" data-setting="duration"><button type="button" class="choice" data-value="short">短</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="long">長</button></div></div>
    <div class="settingitem"><label>緊急度の初期値</label><div class="choicegroup" data-setting="urgency"><button type="button" class="choice" data-value="high">高</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="low">低</button></div></div>
+   <div class="settingitem"><label>文字サイズ</label><div class="choicegroup" data-setting="fontSize"><button type="button" class="choice" data-value="small">小</button><button type="button" class="choice" data-value="medium">中</button><button type="button" class="choice" data-value="large">大</button></div></div>
    <div class="settingitem"><label>繰り返しの初期値</label><div class="choicegroup" data-setting="repeat"><button type="button" class="choice" data-value="none">なし</button><button type="button" class="choice" data-value="daily">毎日</button><button type="button" class="choice" data-value="weekly">毎週</button><button type="button" class="choice" data-value="monthly">毎月</button></div></div>
   </div>
   <p class="notice">設定はこのiPhoneのブラウザに保存されます。</p>
@@ -159,10 +163,14 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  let showCompleted=false;
  let gapMode='short';
  const SETTINGS_KEY='mytask_v2_settings';
- let settings={duration:'medium',urgency:'medium',repeat:'none'};
+ let settings={duration:'medium',urgency:'medium',repeat:'none',fontSize:'small'};
  try{settings={...settings,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')}}catch(e){}
  delete settings.importance;
+ const applyFont=()=>{const z={small:1,medium:1.12,large:1.25}[settings.fontSize]||1;document.documentElement.style.setProperty('--z',z)};
+ applyFont();
  const $=id=>document.getElementById(id);
+ const autosize=el=>{if(!el)return;el.style.height='auto';el.style.height=el.scrollHeight+2+'px'};
+ const autosizeAll=()=>{autosize($('title'));autosize($('detail'))};
  const showView=view=>{
   $('editor').classList.toggle('hidden',view!=='add');
   document.body.classList.toggle('editing',view==='add');
@@ -274,7 +282,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  const closeRepeat=()=>{$('repeatSheet').classList.add('hidden');$('sheetShade').classList.add('hidden');updateRepeatBtn()};
  const resetForm=()=>{
   $('taskForm').reset();$('taskId').value='';$('formTitle').textContent='＋ タスクを追加';$('saveBtn').textContent='保存する';$('cancelEdit').classList.add('hidden');
-  setChoice('duration',settings.duration);setChoice('urgency',settings.urgency);setChoice('repeat',settings.repeat);setMulti('weekday',[]);setMulti('monthday',[]);updateRepeatOptions(true);updateRepeatBtn();
+  setChoice('duration',settings.duration);setChoice('urgency',settings.urgency);setChoice('repeat',settings.repeat);setMulti('weekday',[]);setMulti('monthday',[]);updateRepeatOptions(true);updateRepeatBtn();requestAnimationFrame(autosizeAll);
  };
  $('todayLabel').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
  tasks=safeLoad().map(x=>({...x,urgency:['high','medium','low'].includes(x.urgency)?x.urgency:'medium',duration:['short','medium','long'].includes(x.duration)?x.duration:'medium',repeat:['daily','weekly','monthly'].includes(x.repeat)?x.repeat:'none',repeatDays:Array.isArray(x.repeatDays)?x.repeatDays:[]}));render();resetForm();showView('list');
@@ -287,6 +295,9 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  document.querySelectorAll('[data-multi]').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('selected')));
  $('due').addEventListener('change',()=>{updateRepeatOptions(true);updateRepeatBtn()});
  $('repeatBtn').addEventListener('click',openRepeat);
+ ['title','detail'].forEach(id=>$(id).addEventListener('input',e=>autosize(e.target)));
+ $('title').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)e.preventDefault()});
+ $('title').addEventListener('input',e=>{if(/\n/.test(e.target.value))e.target.value=e.target.value.replace(/\n+/g,' ')});
  $('repeatClose').addEventListener('click',closeRepeat);
  $('sheetShade').addEventListener('click',closeRepeat);
  $('repeatDone').addEventListener('click',()=>{
@@ -297,7 +308,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  document.querySelectorAll('[data-setting]').forEach(group=>{
   const key=group.dataset.setting;
   group.querySelectorAll('.choice').forEach(b=>b.classList.toggle('selected',b.dataset.value===settings[key]));
-  group.addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;settings[key]=b.dataset.value;localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));group.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x===b));});
+  group.addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;settings[key]=b.dataset.value;localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));group.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x===b));if(key==='fontSize')applyFont();});
  });
  document.querySelectorAll('[data-gap]').forEach(b=>b.addEventListener('click',()=>{gapMode=b.dataset.gap;renderSuggestions()}));
  $('taskForm').addEventListener('submit',e=>{
@@ -316,7 +327,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   if(b.dataset.action==='edit'){
    $('taskId').value=x.id;$('title').value=x.title;$('detail').value=x.detail||'';$('category').value=x.category;$('due').value=x.due||'';
    setChoice('duration',x.duration||'medium');setChoice('urgency',x.urgency||'medium');setChoice('repeat',x.repeat||'none');setMulti('weekday',x.repeat==='weekly'?(x.repeatDays||[]):[]);setMulti('monthday',x.repeat==='monthly'?(x.repeatDays||[]):[]);updateRepeatOptions(false);updateRepeatBtn();
-   $('formTitle').textContent='タスクを編集';$('saveBtn').textContent='変更を保存';$('cancelEdit').classList.remove('hidden');showView('add');
+   $('formTitle').textContent='タスクを編集';$('saveBtn').textContent='変更を保存';$('cancelEdit').classList.remove('hidden');showView('add');requestAnimationFrame(autosizeAll);
   }else if(b.dataset.action==='delete'){
    if(confirm('「'+x.title+'」を削除しますか？')){tasks=tasks.filter(t=>t.id!==x.id);save();render()}
   }
@@ -354,7 +365,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
    if(!Array.isArray(incoming)||!incoming.every(x=>x&&typeof x.title==='string'&&x.id))throw new Error('形式が違います');
    if(!confirm('現在のタスク '+tasks.length+' 件を、バックアップ '+incoming.length+' 件で置き換えます。よろしいですか？'))return;
    tasks=incoming.map(x=>({id:String(x.id),title:String(x.title),detail:String(x.detail||''),category:x.category==='personal'?'personal':'work',urgency:['high','medium','low'].includes(x.urgency)?x.urgency:'medium',duration:['short','medium','long'].includes(x.duration)?x.duration:'medium',repeat:['daily','weekly','monthly'].includes(x.repeat)?x.repeat:'none',repeatDays:Array.isArray(x.repeatDays)?x.repeatDays:[],due:String(x.due||''),done:!!x.done,created:Number(x.created)||Date.now(),updated:Number(x.updated)||Date.now()}));
-   if(data.settings){settings={...settings,...data.settings};delete settings.importance;localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));document.querySelectorAll('[data-setting]').forEach(g=>g.querySelectorAll('.choice').forEach(b=>b.classList.toggle('selected',b.dataset.value===settings[g.dataset.setting])));}
+   if(data.settings){settings={...settings,...data.settings};delete settings.importance;localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));document.querySelectorAll('[data-setting]').forEach(g=>g.querySelectorAll('.choice').forEach(b=>b.classList.toggle('selected',b.dataset.value===settings[g.dataset.setting])));applyFont();}
    if(save()){resetForm();filter='all';render();alert('復元しました。')}
   }catch(err){alert('バックアップを読み込めませんでした。MY TASKのJSONファイルを選択してください。')}
   finally{e.target.value=''}
