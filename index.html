@@ -35,6 +35,35 @@ main{max-width:720px;margin:auto;padding:0 14px}.stats{display:flex;justify-cont
 #editor .primary,#editor .secondary{padding:10px 12px;font-size:14px}
 #editorClose{border:0;background:#f0f2f3;border-radius:50%;width:30px;height:30px;font-size:18px;line-height:1;color:var(--muted)}
 body.editing{overflow:hidden}
+/* 登録画面：横スクロール防止・コンパクト化 */
+#editor,#taskForm{overflow-x:hidden}
+#editor *{min-width:0;max-width:100%}
+#editor .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#editor input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:34px;line-height:1.2}
+#editor .optrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+#editor .optrow .fieldlabel{margin:0;flex:0 0 auto;white-space:nowrap}
+#editor .optrow .choicegroup{margin:0;flex:0 1 auto;justify-content:flex-end;flex-wrap:nowrap}
+#editor .optrow .choice{flex:0 0 auto;min-width:40px;padding:5px 10px}
+#editor{height:auto;max-height:88dvh;min-height:0}
+#editor .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:7px}
+#editor .pair .fieldlabel,#editor .pair label{margin:0 0 3px}
+#editor .pair .choicegroup{margin:0;justify-content:flex-start}
+#editor .pair .choice{flex:0 0 auto;min-width:38px;padding:6px 9px}
+#editor .repeatbtn{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:34px;border:1px solid #dfe3e6;background:#fff;border-radius:8px;padding:6px 10px;font-size:14px;color:var(--ink);text-align:left}
+#editor .repeatbtn #repeatSummary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#editor .repeatbtn span[aria-hidden]{color:var(--muted);font-size:18px;line-height:1}
+#editor .optrow label{margin:0}
+#editor .optrow{margin-top:8px}
+#editor .optrow select{width:auto;flex:0 0 auto;padding:6px 28px 6px 10px}
+#repeatSheet{position:fixed;left:0;right:0;bottom:0;z-index:310;width:100%;max-width:720px;max-height:85dvh;margin:0 auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0;box-shadow:0 -8px 28px rgba(20,35,30,.22);display:flex;flex-direction:column;overflow:hidden}
+#repeatSheet.hidden{display:none!important}
+#repeatSheet h3{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;padding:0 2px 7px;border-bottom:1px solid var(--line)}
+#repeatSheet .sheetbody{overflow-y:auto;overflow-x:hidden;min-height:0}
+#repeatSheet .choicegroup{margin-top:2px}
+#repeatSheet .formbuttons{margin-top:12px}
+.sheetclose{border:0;background:#f0f2f3;border-radius:50%;width:30px;height:30px;font-size:18px;line-height:1;color:var(--muted)}
+#sheetShade{position:fixed;inset:0;z-index:305;background:rgba(20,30,25,.28)}
+#sheetShade.hidden{display:none}
 body.editing .fab{display:none}
 label{display:block;font-size:12px;color:var(--muted);margin:11px 0 5px}input,select,textarea{width:100%;border:1px solid #dfe3e6;border-radius:10px;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}textarea{min-height:72px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formbuttons{display:flex;gap:8px;margin-top:15px}.formbuttons button{flex:1}
 .backuptext{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 10px}.backupactions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.notice{font-size:12px;color:var(--muted);line-height:1.55;margin-top:12px}
@@ -74,24 +103,16 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
    <input type="hidden" id="taskId">
    <label for="title">タスク名 *</label><input id="title" maxlength="120" required placeholder="例：営業会議資料を確認する">
    <label for="detail">メモ（任意）</label><textarea id="detail" maxlength="1000" placeholder="補足や確認事項など"></textarea>
-   <div class="grid2">
-    <div><label for="category">分類</label><select id="category"><option value="work">仕事</option><option value="personal">プライベート</option></select></div>
+   <div class="pair">
+    <div class="cell"><span class="fieldlabel">時間</span><div class="choicegroup" data-choice="duration"><button type="button" class="choice" data-value="short">短</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="long">長</button></div></div>
+    <div class="cell"><span class="fieldlabel">緊急度</span><div class="choicegroup" data-choice="urgency"><button type="button" class="choice" data-value="high">高</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="low">低</button></div></div>
    </div>
-   <span class="fieldlabel">時間（作業にかかる目安）</span>
-   <div class="choicegroup" data-choice="duration">
-    <button type="button" class="choice" data-value="short">短</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="long">長</button>
-   </div><input type="hidden" id="duration" value="medium">
-   <span class="fieldlabel">緊急度</span>
-   <div class="choicegroup" data-choice="urgency">
-    <button type="button" class="choice" data-value="high">高</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="low">低</button>
-   </div><input type="hidden" id="urgency" value="medium">
-   <span class="fieldlabel">繰り返し</span>
-   <div class="choicegroup" data-choice="repeat">
-    <button type="button" class="choice selected" data-value="none">なし</button><button type="button" class="choice" data-value="daily">毎日</button><button type="button" class="choice" data-value="weekly">毎週</button><button type="button" class="choice" data-value="monthly">毎月</button>
-   </div><input type="hidden" id="repeat" value="none">
-   <div id="weeklyOptions" class="hidden"><span class="fieldlabel">毎週繰り返す曜日（複数選択可）</span><div class="daygrid" id="weekdayPicks"><button type="button" class="daypick" data-multi="weekday" data-value="0">日</button><button type="button" class="daypick" data-multi="weekday" data-value="1">月</button><button type="button" class="daypick" data-multi="weekday" data-value="2">火</button><button type="button" class="daypick" data-multi="weekday" data-value="3">水</button><button type="button" class="daypick" data-multi="weekday" data-value="4">木</button><button type="button" class="daypick" data-multi="weekday" data-value="5">金</button><button type="button" class="daypick" data-multi="weekday" data-value="6">土</button></div><p class="repeathelp">選んだ曜日ごとに、次の予定日を自動で作成します。</p></div>
-   <div id="monthlyOptions" class="hidden"><span class="fieldlabel">毎月繰り返す日（複数選択可）</span><div class="daygrid monthdays" id="monthdayPicks"><button type="button" class="daypick" data-multi="monthday" data-value="1">1</button><button type="button" class="daypick" data-multi="monthday" data-value="2">2</button><button type="button" class="daypick" data-multi="monthday" data-value="3">3</button><button type="button" class="daypick" data-multi="monthday" data-value="4">4</button><button type="button" class="daypick" data-multi="monthday" data-value="5">5</button><button type="button" class="daypick" data-multi="monthday" data-value="6">6</button><button type="button" class="daypick" data-multi="monthday" data-value="7">7</button><button type="button" class="daypick" data-multi="monthday" data-value="8">8</button><button type="button" class="daypick" data-multi="monthday" data-value="9">9</button><button type="button" class="daypick" data-multi="monthday" data-value="10">10</button><button type="button" class="daypick" data-multi="monthday" data-value="11">11</button><button type="button" class="daypick" data-multi="monthday" data-value="12">12</button><button type="button" class="daypick" data-multi="monthday" data-value="13">13</button><button type="button" class="daypick" data-multi="monthday" data-value="14">14</button><button type="button" class="daypick" data-multi="monthday" data-value="15">15</button><button type="button" class="daypick" data-multi="monthday" data-value="16">16</button><button type="button" class="daypick" data-multi="monthday" data-value="17">17</button><button type="button" class="daypick" data-multi="monthday" data-value="18">18</button><button type="button" class="daypick" data-multi="monthday" data-value="19">19</button><button type="button" class="daypick" data-multi="monthday" data-value="20">20</button><button type="button" class="daypick" data-multi="monthday" data-value="21">21</button><button type="button" class="daypick" data-multi="monthday" data-value="22">22</button><button type="button" class="daypick" data-multi="monthday" data-value="23">23</button><button type="button" class="daypick" data-multi="monthday" data-value="24">24</button><button type="button" class="daypick" data-multi="monthday" data-value="25">25</button><button type="button" class="daypick" data-multi="monthday" data-value="26">26</button><button type="button" class="daypick" data-multi="monthday" data-value="27">27</button><button type="button" class="daypick" data-multi="monthday" data-value="28">28</button><button type="button" class="daypick" data-multi="monthday" data-value="29">29</button><button type="button" class="daypick" data-multi="monthday" data-value="30">30</button><button type="button" class="daypick" data-multi="monthday" data-value="31">31</button></div><p class="repeathelp">例：5日と20日を選択。該当日がない月は月末日に繰り上げます。</p></div>
-   <label for="due">期限</label><input type="date" id="due">
+   <input type="hidden" id="duration" value="medium"><input type="hidden" id="urgency" value="medium"><input type="hidden" id="repeat" value="none">
+   <div class="pair">
+    <div class="cell"><span class="fieldlabel">繰り返し</span><button type="button" id="repeatBtn" class="repeatbtn"><span id="repeatSummary">なし</span><span aria-hidden="true">›</span></button></div>
+    <div class="cell"><label for="due">期限</label><input type="date" id="due"></div>
+   </div>
+   <div class="optrow"><label for="category">分類</label><select id="category"><option value="work">仕事</option><option value="personal">プライベート</option></select></div>
    <div class="formbuttons"><button class="primary" type="submit" id="saveBtn">保存する</button><button class="secondary hidden" type="button" id="cancelEdit">編集をやめる</button></div>
   </form>
  </section>
@@ -116,6 +137,18 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   <p class="notice">※この版はiPhone内にデータを保存します。iCloud Driveへの保存は手動です。Safariのサイトデータ消去や端末故障に備え、定期的にバックアップしてください。</p>
  </section>
 </main>
+<section class="panel hidden" id="repeatSheet" role="dialog" aria-label="繰り返しの設定">
+ <h3><span>繰り返しの設定</span><button type="button" id="repeatClose" class="sheetclose" aria-label="閉じる">×</button></h3>
+ <div class="sheetbody">
+  <div class="choicegroup" data-choice="repeat">
+    <button type="button" class="choice selected" data-value="none">なし</button><button type="button" class="choice" data-value="daily">毎日</button><button type="button" class="choice" data-value="weekly">毎週</button><button type="button" class="choice" data-value="monthly">毎月</button>
+   </div>
+  <div id="weeklyOptions" class="hidden"><span class="fieldlabel">毎週繰り返す曜日（複数選択可）</span><div class="daygrid" id="weekdayPicks"><button type="button" class="daypick" data-multi="weekday" data-value="0">日</button><button type="button" class="daypick" data-multi="weekday" data-value="1">月</button><button type="button" class="daypick" data-multi="weekday" data-value="2">火</button><button type="button" class="daypick" data-multi="weekday" data-value="3">水</button><button type="button" class="daypick" data-multi="weekday" data-value="4">木</button><button type="button" class="daypick" data-multi="weekday" data-value="5">金</button><button type="button" class="daypick" data-multi="weekday" data-value="6">土</button></div><p class="repeathelp">選んだ曜日ごとに、次の予定日を自動で作成します。</p></div>
+  <div id="monthlyOptions" class="hidden"><span class="fieldlabel">毎月繰り返す日（複数選択可）</span><div class="daygrid monthdays" id="monthdayPicks"><button type="button" class="daypick" data-multi="monthday" data-value="1">1</button><button type="button" class="daypick" data-multi="monthday" data-value="2">2</button><button type="button" class="daypick" data-multi="monthday" data-value="3">3</button><button type="button" class="daypick" data-multi="monthday" data-value="4">4</button><button type="button" class="daypick" data-multi="monthday" data-value="5">5</button><button type="button" class="daypick" data-multi="monthday" data-value="6">6</button><button type="button" class="daypick" data-multi="monthday" data-value="7">7</button><button type="button" class="daypick" data-multi="monthday" data-value="8">8</button><button type="button" class="daypick" data-multi="monthday" data-value="9">9</button><button type="button" class="daypick" data-multi="monthday" data-value="10">10</button><button type="button" class="daypick" data-multi="monthday" data-value="11">11</button><button type="button" class="daypick" data-multi="monthday" data-value="12">12</button><button type="button" class="daypick" data-multi="monthday" data-value="13">13</button><button type="button" class="daypick" data-multi="monthday" data-value="14">14</button><button type="button" class="daypick" data-multi="monthday" data-value="15">15</button><button type="button" class="daypick" data-multi="monthday" data-value="16">16</button><button type="button" class="daypick" data-multi="monthday" data-value="17">17</button><button type="button" class="daypick" data-multi="monthday" data-value="18">18</button><button type="button" class="daypick" data-multi="monthday" data-value="19">19</button><button type="button" class="daypick" data-multi="monthday" data-value="20">20</button><button type="button" class="daypick" data-multi="monthday" data-value="21">21</button><button type="button" class="daypick" data-multi="monthday" data-value="22">22</button><button type="button" class="daypick" data-multi="monthday" data-value="23">23</button><button type="button" class="daypick" data-multi="monthday" data-value="24">24</button><button type="button" class="daypick" data-multi="monthday" data-value="25">25</button><button type="button" class="daypick" data-multi="monthday" data-value="26">26</button><button type="button" class="daypick" data-multi="monthday" data-value="27">27</button><button type="button" class="daypick" data-multi="monthday" data-value="28">28</button><button type="button" class="daypick" data-multi="monthday" data-value="29">29</button><button type="button" class="daypick" data-multi="monthday" data-value="30">30</button><button type="button" class="daypick" data-multi="monthday" data-value="31">31</button></div><p class="repeathelp">例：5日と20日を選択。該当日がない月は月末日に繰り上げます。</p></div>
+ </div>
+ <div class="formbuttons"><button type="button" class="primary" id="repeatDone">決定</button></div>
+</section>
+<div id="sheetShade" class="hidden"></div>
 <button type="button" class="fab" id="floatingAdd"><span aria-hidden="true">＋</span> タスクを登録</button>
 <footer>MY TASK 1.0 · データはこのiPhoneのブラウザ内に保存されます</footer>
 <script>
@@ -140,7 +173,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   if(view!=='list'){const target=view==='add'?'editor':view==='gap'?'gapPanel':'settingsPanel';$(target).scrollIntoView({behavior:'smooth',block:'start'});}
  };
  $('floatingAdd').addEventListener('click',()=>{resetForm();showView('add')});
- $('editorClose').addEventListener('click',()=>{resetForm();showView('list')});
+ $('editorClose').addEventListener('click',()=>{closeRepeat();resetForm();showView('list')});
  $('navGap').addEventListener('click',()=>showView('gap'));
  $('navSettings').addEventListener('click',()=>showView('settings'));
  const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
@@ -229,9 +262,19 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   }
   return fmtDate(new Date(y,m-1,d+1));
  };
+ const repeatText=()=>{
+  const r=$('repeat').value;
+  if(r==='daily')return '毎日';
+  if(r==='weekly'){const d=selectedMulti('weekday');return '毎週'+(d.length?'（'+d.sort((a,b)=>a-b).map(n=>'日月火水木金土'[n]).join('・')+'）':'')}
+  if(r==='monthly'){const d=selectedMulti('monthday');return '毎月'+(d.length?'（'+d.sort((a,b)=>a-b).join('・')+'日）':'')}
+  return 'なし';
+ };
+ const updateRepeatBtn=()=>{$('repeatSummary').textContent=repeatText()};
+ const openRepeat=()=>{updateRepeatOptions(true);$('repeatSheet').classList.remove('hidden');$('sheetShade').classList.remove('hidden')};
+ const closeRepeat=()=>{$('repeatSheet').classList.add('hidden');$('sheetShade').classList.add('hidden');updateRepeatBtn()};
  const resetForm=()=>{
   $('taskForm').reset();$('taskId').value='';$('formTitle').textContent='＋ タスクを追加';$('saveBtn').textContent='保存する';$('cancelEdit').classList.add('hidden');
-  setChoice('duration',settings.duration);setChoice('urgency',settings.urgency);setChoice('repeat',settings.repeat);setMulti('weekday',[]);setMulti('monthday',[]);updateRepeatOptions(true);
+  setChoice('duration',settings.duration);setChoice('urgency',settings.urgency);setChoice('repeat',settings.repeat);setMulti('weekday',[]);setMulti('monthday',[]);updateRepeatOptions(true);updateRepeatBtn();
  };
  $('todayLabel').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
  tasks=safeLoad().map(x=>({...x,urgency:['high','medium','low'].includes(x.urgency)?x.urgency:'medium',duration:['short','medium','long'].includes(x.duration)?x.duration:'medium',repeat:['daily','weekly','monthly'].includes(x.repeat)?x.repeat:'none',repeatDays:Array.isArray(x.repeatDays)?x.repeatDays:[]}));render();resetForm();showView('list');
@@ -242,7 +285,15 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  });
  document.querySelector('[data-choice=repeat]').addEventListener('click',()=>updateRepeatOptions(true));
  document.querySelectorAll('[data-multi]').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('selected')));
- $('due').addEventListener('change',()=>updateRepeatOptions(true));
+ $('due').addEventListener('change',()=>{updateRepeatOptions(true);updateRepeatBtn()});
+ $('repeatBtn').addEventListener('click',openRepeat);
+ $('repeatClose').addEventListener('click',closeRepeat);
+ $('sheetShade').addEventListener('click',closeRepeat);
+ $('repeatDone').addEventListener('click',()=>{
+  if($('repeat').value==='weekly'&&!selectedMulti('weekday').length){alert('繰り返す曜日を1つ以上選んでください。');return}
+  if($('repeat').value==='monthly'&&!selectedMulti('monthday').length){alert('繰り返す日を1つ以上選んでください。');return}
+  closeRepeat();
+ });
  document.querySelectorAll('[data-setting]').forEach(group=>{
   const key=group.dataset.setting;
   group.querySelectorAll('.choice').forEach(b=>b.classList.toggle('selected',b.dataset.value===settings[key]));
@@ -264,7 +315,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   const b=e.target.closest('[data-action]');if(!b)return;const x=tasks.find(t=>t.id===b.dataset.id);if(!x)return;
   if(b.dataset.action==='edit'){
    $('taskId').value=x.id;$('title').value=x.title;$('detail').value=x.detail||'';$('category').value=x.category;$('due').value=x.due||'';
-   setChoice('duration',x.duration||'medium');setChoice('urgency',x.urgency||'medium');setChoice('repeat',x.repeat||'none');setMulti('weekday',x.repeat==='weekly'?(x.repeatDays||[]):[]);setMulti('monthday',x.repeat==='monthly'?(x.repeatDays||[]):[]);updateRepeatOptions(false);
+   setChoice('duration',x.duration||'medium');setChoice('urgency',x.urgency||'medium');setChoice('repeat',x.repeat||'none');setMulti('weekday',x.repeat==='weekly'?(x.repeatDays||[]):[]);setMulti('monthday',x.repeat==='monthly'?(x.repeatDays||[]):[]);updateRepeatOptions(false);updateRepeatBtn();
    $('formTitle').textContent='タスクを編集';$('saveBtn').textContent='変更を保存';$('cancelEdit').classList.remove('hidden');showView('add');
   }else if(b.dataset.action==='delete'){
    if(confirm('「'+x.title+'」を削除しますか？')){tasks=tasks.filter(t=>t.id!==x.id);save();render()}
