@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f7f8">
-<title>MY TASK</title>
+<title>MY TASK 1.0</title>
 <style>
 :root{--bg:#f6f7f8;--card:#fff;--ink:#20252b;--muted:#737b84;--line:#e6e9ec;--green:#246b55;--green2:#e8f2ee;--red:#c34c4c;--amber:#a66a13}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(100px + env(safe-area-inset-bottom));}
 header{padding:18px 14px 12px;max-width:720px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.headleft{min-width:105px}.headnav{display:flex;gap:6px;align-items:center}.headnav button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 10px;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}.headnav button.active{background:var(--green);border-color:var(--green);color:#fff}h1{font-size:27px;margin:0 0 4px;letter-spacing:-.5px}.sub{color:var(--muted);font-size:13px}
 main{max-width:720px;margin:auto;padding:0 14px}.stats{display:flex;justify-content:flex-end;gap:7px;margin:2px 0 10px}.stat{display:flex;align-items:baseline;gap:4px;background:transparent;border:0;border-radius:0;padding:2px 5px}.stat b{display:inline;font-size:13px;font-weight:700;color:#4d5963}.stat span{font-size:10px;color:var(--muted)}
 .toolbar{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px;font-size:13px;white-space:nowrap;color:var(--ink)}.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 10px;padding-bottom:7px;border-bottom:1px solid var(--line)}.sectionhead h2{font-size:18px;margin:0;font-weight:750;letter-spacing:.01em}.count{font-size:11px;color:var(--muted)}
-.tasklist{display:grid;gap:5px}.task{background:#fff;border:1px solid #dfe4e7;border-left:3px solid #8aa99c;border-radius:9px;padding:7px 8px;display:grid;grid-template-columns:21px minmax(0,1fr) auto;gap:6px;align-items:center;box-shadow:0 1px 2px rgba(25,40,35,.035)}.task.done{opacity:.58;border-left-color:#c7ceca}.task.done .tasktitle{text-decoration:line-through}.check{width:18px;height:18px;accent-color:var(--green);margin:1px 0 0}.taskmain{min-width:0}.tasktop{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}.tasktitle{font-weight:700;font-size:14px;line-height:1.3;overflow-wrap:anywhere;color:#202a30;min-width:0}.meta{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;color:#66717a;font-size:10px;line-height:1.3}.taskdue{display:inline-block;flex:0 0 auto;white-space:nowrap;margin:0;font-size:11px;font-weight:750;color:#315c4a;background:#e8f2ee;padding:3px 6px;border-radius:5px}.taskdue.late{color:var(--red);background:#fff0f0;padding:3px 6px;border-radius:5px}.task.done .taskdue{color:var(--muted);background:#f0f2f3}.tag{background:#f0f2f3;border-radius:5px;padding:2px 5px}.tag.work{background:#eaf1fb;color:#355b91}.tag.personal{background:#f8efe3;color:#8b5b21}.tag.high{background:#faeaea;color:#a33b3b}.late{color:var(--red);font-weight:600}.actions{display:flex;gap:5px}.iconbtn{border:0;background:transparent;color:var(--muted);font-size:17px;padding:3px 5px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 2px 10px;padding-bottom:7px;border-bottom:1px solid var(--line)}.listtools{display:flex;align-items:center;gap:8px}.completed-toggle{border:1px solid #cfd8d3;background:#fff;color:#476354;border-radius:8px;padding:6px 8px;font-size:11px;font-weight:650;white-space:nowrap}.completed-toggle.active{background:var(--green2);border-color:#9db9ab;color:var(--green)}.sectionhead h2{font-size:18px;margin:0;font-weight:750;letter-spacing:.01em}.count{font-size:11px;color:var(--muted)}
+.tasklist{display:grid;gap:0}.daygroup{margin:0 0 13px}.daygrouphead{display:flex;align-items:center;gap:9px;margin:10px 1px 7px;padding:0 1px 5px;border-bottom:1px solid #cfd7d3;color:#42534b;font-size:13px;font-weight:750}.daygrouphead .daycount{margin-left:auto;color:var(--muted);font-size:10px;font-weight:500}.daygroupitems{display:grid;gap:5px}.task{background:#fff;border:1px solid #dfe4e7;border-left:3px solid #8aa99c;border-radius:9px;padding:7px 8px;display:grid;grid-template-columns:21px minmax(0,1fr) auto;gap:6px;align-items:center;box-shadow:0 1px 2px rgba(25,40,35,.035)}.task.done{opacity:.58;border-left-color:#c7ceca}.task.done .tasktitle{text-decoration:line-through}.check{width:18px;height:18px;accent-color:var(--green);margin:1px 0 0}.taskmain{min-width:0}.tasktop{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}.tasktitle{font-weight:700;font-size:14px;line-height:1.3;overflow-wrap:anywhere;color:#202a30;min-width:0}.meta{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;color:#66717a;font-size:10px;line-height:1.3}.taskdue{display:inline-block;flex:0 0 auto;white-space:nowrap;margin:0;font-size:11px;font-weight:750;color:#315c4a;background:#e8f2ee;padding:3px 6px;border-radius:5px}.taskdue.late{color:var(--red);background:#fff0f0;padding:3px 6px;border-radius:5px}.task.done .taskdue{color:var(--muted);background:#f0f2f3}.tag{background:#f0f2f3;border-radius:5px;padding:2px 5px}.tag.work{background:#eaf1fb;color:#355b91}.tag.personal{background:#f8efe3;color:#8b5b21}.tag.high{background:#faeaea;color:#a33b3b}.late{color:var(--red);font-weight:600}.actions{display:flex;gap:5px}.iconbtn{border:0;background:transparent;color:var(--muted);font-size:17px;padding:3px 5px}
 .choicegroup{display:flex;gap:7px;margin-top:6px}.settingsrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.settingitem{background:#f7f8f8;border-radius:11px;padding:10px}.settingitem label{margin:0 0 6px}.suggestion{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.suggestion+.suggestion{margin-top:8px}.suggestiontitle{font-weight:650;font-size:14px}.suggestionreason{font-size:11px;color:var(--muted);margin-top:5px}.suggestionrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.suggestioncomplete{flex:0 0 auto;border:1px solid var(--green);background:var(--green2);color:var(--green);border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700}.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:100;border:0;border-radius:999px;background:var(--green);color:#fff;padding:15px 21px;font-size:15px;font-weight:750;box-shadow:0 5px 18px rgba(20,60,45,.28);display:flex;align-items:center;gap:7px}.fab:active{transform:scale(.97)}.gapbuttons{display:flex;gap:8px}.gapbuttons button{flex:1}.choice{flex:1;border:1px solid #dfe3e6;background:#fff;border-radius:10px;padding:10px 6px;font-size:13px;color:var(--ink);font-weight:600}.choice.selected{background:var(--green);border-color:var(--green);color:#fff}.fieldlabel{display:block;font-size:12px;color:var(--muted);margin:13px 0 5px}.empty{background:#fff;border:1px dashed #d7dce0;border-radius:14px;padding:28px 15px;text-align:center;color:var(--muted);font-size:14px}
 .primary{background:var(--green);color:#fff;border:0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:600;width:100%}.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin:16px 0}.panel h3{font-size:15px;margin:0 0 12px}
@@ -43,7 +43,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
 </style>
 </head>
 <body>
-<header><div class="headleft"><h1>MY TASK</h1><div class="sub" id="todayLabel"></div></div><nav class="headnav" aria-label="メニュー"><button type="button" id="navGap">隙間時間</button><button type="button" id="navSettings">設定</button></nav></header>
+<header><div class="headleft"><h1>MY TASK <span style="font-size:13px;color:var(--muted);font-weight:600">1.0</span></h1><div class="sub" id="todayLabel"></div></div><nav class="headnav" aria-label="メニュー"><button type="button" id="navGap">隙間時間</button><button type="button" id="navSettings">設定</button></nav></header>
 <main>
  <div class="stats">
   <div class="stat"><b id="remaining">0</b><span>未完了</span></div>
@@ -54,11 +54,10 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   <button class="chip active" data-filter="all">すべて</button>
   <button class="chip" data-filter="today">今日</button>
   <button class="chip" data-filter="open">未完了</button>
-  <button class="chip" data-filter="done">完了</button>
   <button class="chip" data-filter="work">仕事</button>
   <button class="chip" data-filter="personal">プライベート</button>
  </div>
- <div class="sectionhead"><h2 id="listTitle">タスク一覧</h2><span class="count" id="listCount"></span></div>
+ <div class="sectionhead"><h2 id="listTitle">タスク一覧</h2><div class="listtools"><button type="button" id="completedToggle" class="completed-toggle" aria-pressed="false">完了したタスクも表示</button><span class="count" id="listCount"></span></div></div>
  <div class="tasklist" id="taskList"></div>
  <section class="panel hidden" id="gapPanel">
   <h3>隙間時間にできること</h3>
@@ -77,9 +76,6 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
    <label for="detail">メモ（任意）</label><textarea id="detail" maxlength="1000" placeholder="補足や確認事項など"></textarea>
    <div class="grid2">
     <div><label for="category">分類</label><select id="category"><option value="work">仕事</option><option value="personal">プライベート</option></select></div>
-    <div><span class="fieldlabel">重要度</span><div class="choicegroup" data-choice="importance">
-      <button type="button" class="choice" data-value="high">高</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="low">低</button>
-    </div><input type="hidden" id="importance" value="medium"></div>
    </div>
    <span class="fieldlabel">時間（作業にかかる目安）</span>
    <div class="choicegroup" data-choice="duration">
@@ -101,9 +97,8 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  </section>
  <section class="panel hidden" id="settingsPanel">
   <h3>設定</h3>
-  <p class="backuptext">新しいタスクを追加するときに最初から選ばれている値を設定できます。登録済みタスクには影響しません。</p>
+  <p class="backuptext">新しいタスクを追加するときの初期値を設定できます。登録済みタスクには影響しません。</p>
   <div class="settingsrow">
-   <div class="settingitem"><label>重要度の初期値</label><div class="choicegroup" data-setting="importance"><button type="button" class="choice" data-value="high">高</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="low">低</button></div></div>
    <div class="settingitem"><label>時間の初期値</label><div class="choicegroup" data-setting="duration"><button type="button" class="choice" data-value="short">短</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="long">長</button></div></div>
    <div class="settingitem"><label>緊急度の初期値</label><div class="choicegroup" data-setting="urgency"><button type="button" class="choice" data-value="high">高</button><button type="button" class="choice selected" data-value="medium">中</button><button type="button" class="choice" data-value="low">低</button></div></div>
    <div class="settingitem"><label>繰り返しの初期値</label><div class="choicegroup" data-setting="repeat"><button type="button" class="choice" data-value="none">なし</button><button type="button" class="choice" data-value="daily">毎日</button><button type="button" class="choice" data-value="weekly">毎週</button><button type="button" class="choice" data-value="monthly">毎月</button></div></div>
@@ -122,16 +117,18 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  </section>
 </main>
 <button type="button" class="fab" id="floatingAdd"><span aria-hidden="true">＋</span> タスクを登録</button>
-<footer>MY TASK · データはこのiPhoneのブラウザ内に保存されます</footer>
+<footer>MY TASK 1.0 · データはこのiPhoneのブラウザ内に保存されます</footer>
 <script>
 (() => {
  const KEY='mytask_v1_tasks';
  let tasks=[];
  let filter='all';
+ let showCompleted=false;
  let gapMode='short';
  const SETTINGS_KEY='mytask_v2_settings';
- let settings={importance:'medium',duration:'medium',urgency:'medium',repeat:'none'};
+ let settings={duration:'medium',urgency:'medium',repeat:'none'};
  try{settings={...settings,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')}}catch(e){}
+ delete settings.importance;
  const $=id=>document.getElementById(id);
  const showView=view=>{
   $('editor').classList.toggle('hidden',view!=='add');
@@ -156,31 +153,40 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   $('remaining').textContent=open.length;
   $('todayCount').textContent=open.filter(x=>x.due===t).length;
   $('completed').textContent=tasks.filter(x=>x.done).length;
-  const labels={all:'タスク一覧',today:'今日のタスク',open:'未完了のタスク',done:'完了したタスク',work:'仕事のタスク',personal:'プライベートのタスク'};
-  $('listTitle').textContent=labels[filter];
+  const labels={all:'タスク一覧',today:'今日のタスク',open:'未完了のタスク',work:'仕事のタスク',personal:'プライベートのタスク'};
+  $('listTitle').textContent=labels[filter]||'タスク一覧';
+  $('completedToggle').classList.toggle('active',showCompleted);
+  $('completedToggle').setAttribute('aria-pressed',String(showCompleted));
+  $('completedToggle').textContent=showCompleted?'完了タスクを非表示':'完了したタスクも表示';
   let shown=tasks.filter(x=>{
    if(filter==='today')return !x.done&&x.due===t;
    if(filter==='open')return !x.done;
-   if(filter==='done')return x.done;
-   if(filter==='work'||filter==='personal')return x.category===filter&&!x.done;
-   return true;
+   if(filter==='work'||filter==='personal')return x.category===filter&&(!x.done||showCompleted);
+   return !x.done||showCompleted;
   });
-  const rank={high:0,medium:1,low:2};
-  shown.sort((a,b)=>(a.done-b.done)||((a.due||'9999').localeCompare(b.due||'9999'))||(rank[a.priority]-rank[b.priority])||(b.created-a.created));
+  shown.sort((a,b)=>(a.due||'9999-99-99').localeCompare(b.due||'9999-99-99'));
   $('listCount').textContent=shown.length+'件';
-  $('taskList').innerHTML=shown.length?shown.map(x=>{
+  const taskCard=x=>{
    const late=!x.done&&x.due&&x.due<t;
-   const p={high:'高',medium:'中',low:'低'}[x.priority]||'中';
    const u={high:'高',medium:'中',low:'低'}[x.urgency]||'中';
    const d={short:'短',medium:'中',long:'長'}[x.duration]||'中';
    const r={daily:'毎日',weekly:'毎週'+(x.repeatDays?.length?'（'+x.repeatDays.map(n=>'日月火水木金土'[n]).join('・')+'）':''),monthly:'毎月'+(x.repeatDays?.length?'（'+x.repeatDays.join('・')+'日）':'')}[x.repeat]||'';
    return `<article class="task ${x.done?'done':''}">
     <input class="check" type="checkbox" data-action="toggle" data-id="${x.id}" ${x.done?'checked':''} aria-label="完了">
     <div class="taskmain"><div class="tasktop"><div class="tasktitle">${escapeHtml(x.title)}</div><div class="taskdue ${late?'late':''}">${x.due?(late?'超過 ':'')+dateLabel(x.due):'期限なし'}</div></div>${x.detail?`<div class="meta">${escapeHtml(x.detail)}</div>`:''}
-     <div class="meta"><span class="tag ${x.category}">${x.category==='work'?'仕事':'プライベート'}</span><span class="tag ${x.priority}">重要度 ${p}</span><span class="tag">時間 ${d}</span><span class="tag ${x.urgency==='high'?'high':''}">緊急度 ${u}</span>${r?`<span class="tag">↻ ${r}</span>`:''}</div>
+     <div class="meta"><span class="tag ${x.category}">${x.category==='work'?'仕事':'プライベート'}</span><span class="tag">時間 ${d}</span><span class="tag ${x.urgency==='high'?'high':''}">緊急度 ${u}</span>${r?`<span class="tag">↻ ${r}</span>`:''}</div>
     </div><div class="actions"><button class="iconbtn" data-action="edit" data-id="${x.id}" aria-label="編集">✎</button><button class="iconbtn" data-action="delete" data-id="${x.id}" aria-label="削除">×</button></div>
    </article>`;
-  }).join(''):'<div class="empty">表示するタスクはありません。<br>新しいタスクを追加してみましょう。</div>';
+  };
+  if(shown.length){
+   const groups=new Map();
+   shown.forEach(x=>{const key=x.due||'9999-99-99';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(x)});
+   $('taskList').innerHTML=[...groups.entries()].map(([key,items])=>{
+    items.sort((a,b)=>(a.done-b.done)||((b.created||0)-(a.created||0)));
+    const label=key==='9999-99-99'?'期限なし':(key===t?'今日 · ':'')+dateLabel(key);
+    return `<section class="daygroup"><div class="daygrouphead">${label}<span class="daycount">${items.length}件</span></div><div class="daygroupitems">${items.map(taskCard).join('')}</div></section>`;
+   }).join('');
+  }else $('taskList').innerHTML='<div class="empty">表示するタスクはありません。<br>新しいタスクを追加してみましょう。</div>';
   document.querySelectorAll('#filters .chip').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
   renderSuggestions();
  };
@@ -188,9 +194,9 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   document.querySelectorAll('[data-gap]').forEach(b=>b.classList.toggle('active',b.dataset.gap===gapMode));
   const candidates=tasks.filter(x=>!x.done && (gapMode==='short'?x.duration==='short':(x.duration==='short'||x.duration==='medium')));
   const todayStr=today();
-  const score=x=>(x.urgency==='high'?40:x.urgency==='medium'?20:0)+(x.priority==='high'?30:x.priority==='medium'?15:0)+(x.due&&x.due<=todayStr?35:x.due&&x.due<=new Date(Date.now()+86400000*2).toISOString().slice(0,10)?15:0);
+  const score=x=>(x.urgency==='high'?40:x.urgency==='medium'?20:0)+(x.due&&x.due<=todayStr?35:x.due&&x.due<=new Date(Date.now()+86400000*2).toISOString().slice(0,10)?15:0);
   candidates.sort((a,b)=>score(b)-score(a)||(a.due||'9999').localeCompare(b.due||'9999'));
-  $('suggestions').innerHTML=candidates.length?candidates.slice(0,5).map(x=>`<div class="suggestion"><div class="suggestionrow"><div><div class="suggestiontitle">${escapeHtml(x.title)}</div><div class="suggestionreason">${x.urgency==='high'?'緊急度：高 · ':''}${x.priority==='high'?'重要度：高 · ':''}${x.due?'期限：'+dateLabel(x.due):'期限なし'}</div></div><button type="button" class="suggestioncomplete" data-gap-complete="${x.id}">完了</button></div></div>`).join(''):'<div class="empty">この隙間時間に合うタスクはありません。<br>時間「短」または「中」のタスクを登録してください。</div>';
+  $('suggestions').innerHTML=candidates.length?candidates.slice(0,5).map(x=>`<div class="suggestion"><div class="suggestionrow"><div><div class="suggestiontitle">${escapeHtml(x.title)}</div><div class="suggestionreason">${x.urgency==='high'?'緊急度：高 · ':''}${x.due?'期限：'+dateLabel(x.due):'期限なし'}</div></div><button type="button" class="suggestioncomplete" data-gap-complete="${x.id}">完了</button></div></div>`).join(''):'<div class="empty">この隙間時間に合うタスクはありません。<br>時間「短」または「中」のタスクを登録してください。</div>';
  };
  const setChoice=(name,value)=>{
   const input=$(name);if(input)input.value=value;
@@ -225,11 +231,12 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  };
  const resetForm=()=>{
   $('taskForm').reset();$('taskId').value='';$('formTitle').textContent='＋ タスクを追加';$('saveBtn').textContent='保存する';$('cancelEdit').classList.add('hidden');
-  setChoice('importance',settings.importance);setChoice('duration',settings.duration);setChoice('urgency',settings.urgency);setChoice('repeat',settings.repeat);setMulti('weekday',[]);setMulti('monthday',[]);updateRepeatOptions(true);
+  setChoice('duration',settings.duration);setChoice('urgency',settings.urgency);setChoice('repeat',settings.repeat);setMulti('weekday',[]);setMulti('monthday',[]);updateRepeatOptions(true);
  };
  $('todayLabel').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
- tasks=safeLoad().map(x=>({...x,priority:['high','medium','low'].includes(x.priority)?x.priority:'medium',urgency:['high','medium','low'].includes(x.urgency)?x.urgency:'medium',duration:['short','medium','long'].includes(x.duration)?x.duration:'medium',repeat:['daily','weekly','monthly'].includes(x.repeat)?x.repeat:'none',repeatDays:Array.isArray(x.repeatDays)?x.repeatDays:[]}));render();resetForm();showView('list');
+ tasks=safeLoad().map(x=>({...x,urgency:['high','medium','low'].includes(x.urgency)?x.urgency:'medium',duration:['short','medium','long'].includes(x.duration)?x.duration:'medium',repeat:['daily','weekly','monthly'].includes(x.repeat)?x.repeat:'none',repeatDays:Array.isArray(x.repeatDays)?x.repeatDays:[]}));render();resetForm();showView('list');
  $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;render()});
+ $('completedToggle').addEventListener('click',()=>{showCompleted=!showCompleted;render()});
  document.querySelectorAll('[data-choice]').forEach(group=>{
   group.addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;setChoice(group.dataset.choice,b.dataset.value)});
  });
@@ -248,7 +255,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   const old=tasks.find(x=>x.id===id);
   if($('repeat').value==='weekly'&&!selectedMulti('weekday').length){alert('繰り返す曜日を1つ以上選んでください。');return}
   if($('repeat').value==='monthly'&&!selectedMulti('monthday').length){alert('繰り返す日を1つ以上選んでください。');return}
-  const item={id:id||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())+Math.random()),title,detail:$('detail').value.trim(),category:$('category').value,priority:$('importance').value,urgency:$('urgency').value,duration:$('duration').value,repeat:$('repeat').value,repeatDays:$('repeat').value==='weekly'?selectedMulti('weekday'):$('repeat').value==='monthly'?selectedMulti('monthday'):[],due:$('due').value,done:old?old.done:false,created:old?old.created:Date.now(),updated:Date.now()};
+  const item={id:id||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())+Math.random()),title,detail:$('detail').value.trim(),category:$('category').value,urgency:$('urgency').value,duration:$('duration').value,repeat:$('repeat').value,repeatDays:$('repeat').value==='weekly'?selectedMulti('weekday'):$('repeat').value==='monthly'?selectedMulti('monthday'):[],due:$('due').value,done:old?old.done:false,created:old?old.created:Date.now(),updated:Date.now()};
   if(old)tasks=tasks.map(x=>x.id===id?item:x);else tasks.push(item);
   if(save()){resetForm();render();showView('list');$('taskList').scrollIntoView({behavior:'smooth',block:'start'})}
  });
@@ -257,7 +264,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   const b=e.target.closest('[data-action]');if(!b)return;const x=tasks.find(t=>t.id===b.dataset.id);if(!x)return;
   if(b.dataset.action==='edit'){
    $('taskId').value=x.id;$('title').value=x.title;$('detail').value=x.detail||'';$('category').value=x.category;$('due').value=x.due||'';
-   setChoice('importance',x.priority||'medium');setChoice('duration',x.duration||'medium');setChoice('urgency',x.urgency||'medium');setChoice('repeat',x.repeat||'none');setMulti('weekday',x.repeat==='weekly'?(x.repeatDays||[]):[]);setMulti('monthday',x.repeat==='monthly'?(x.repeatDays||[]):[]);updateRepeatOptions(false);
+   setChoice('duration',x.duration||'medium');setChoice('urgency',x.urgency||'medium');setChoice('repeat',x.repeat||'none');setMulti('weekday',x.repeat==='weekly'?(x.repeatDays||[]):[]);setMulti('monthday',x.repeat==='monthly'?(x.repeatDays||[]):[]);updateRepeatOptions(false);
    $('formTitle').textContent='タスクを編集';$('saveBtn').textContent='変更を保存';$('cancelEdit').classList.remove('hidden');showView('add');
   }else if(b.dataset.action==='delete'){
    if(confirm('「'+x.title+'」を削除しますか？')){tasks=tasks.filter(t=>t.id!==x.id);save();render()}
@@ -283,7 +290,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   if(e.target.checked)completeTask(x);else{x.done=false;x.updated=Date.now();save();render()}
  });
  $('exportBtn').addEventListener('click',()=>{
-  const payload={app:'MY TASK',version:2,exportedAt:new Date().toISOString(),settings,tasks};
+  const payload={app:'MY TASK',version:1.0,exportedAt:new Date().toISOString(),settings,tasks};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-task-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
   alert('バックアップファイルを作成しました。共有メニューから「ファイルに保存」を選び、iCloud Driveに保存してください。');
@@ -295,8 +302,8 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
    const data=JSON.parse(await file.text());const incoming=Array.isArray(data)?data:data.tasks;
    if(!Array.isArray(incoming)||!incoming.every(x=>x&&typeof x.title==='string'&&x.id))throw new Error('形式が違います');
    if(!confirm('現在のタスク '+tasks.length+' 件を、バックアップ '+incoming.length+' 件で置き換えます。よろしいですか？'))return;
-   tasks=incoming.map(x=>({id:String(x.id),title:String(x.title),detail:String(x.detail||''),category:x.category==='personal'?'personal':'work',priority:['high','medium','low'].includes(x.priority)?x.priority:'medium',urgency:['high','medium','low'].includes(x.urgency)?x.urgency:'medium',duration:['short','medium','long'].includes(x.duration)?x.duration:'medium',repeat:['daily','weekly','monthly'].includes(x.repeat)?x.repeat:'none',repeatDays:Array.isArray(x.repeatDays)?x.repeatDays:[],due:String(x.due||''),done:!!x.done,created:Number(x.created)||Date.now(),updated:Number(x.updated)||Date.now()}));
-   if(data.settings){settings={...settings,...data.settings};localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));document.querySelectorAll('[data-setting]').forEach(g=>g.querySelectorAll('.choice').forEach(b=>b.classList.toggle('selected',b.dataset.value===settings[g.dataset.setting])));}
+   tasks=incoming.map(x=>({id:String(x.id),title:String(x.title),detail:String(x.detail||''),category:x.category==='personal'?'personal':'work',urgency:['high','medium','low'].includes(x.urgency)?x.urgency:'medium',duration:['short','medium','long'].includes(x.duration)?x.duration:'medium',repeat:['daily','weekly','monthly'].includes(x.repeat)?x.repeat:'none',repeatDays:Array.isArray(x.repeatDays)?x.repeatDays:[],due:String(x.due||''),done:!!x.done,created:Number(x.created)||Date.now(),updated:Number(x.updated)||Date.now()}));
+   if(data.settings){settings={...settings,...data.settings};delete settings.importance;localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));document.querySelectorAll('[data-setting]').forEach(g=>g.querySelectorAll('.choice').forEach(b=>b.classList.toggle('selected',b.dataset.value===settings[g.dataset.setting])));}
    if(save()){resetForm();filter='all';render();alert('復元しました。')}
   }catch(err){alert('バックアップを読み込めませんでした。MY TASKのJSONファイルを選択してください。')}
   finally{e.target.value=''}
