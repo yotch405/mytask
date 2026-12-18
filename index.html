@@ -67,6 +67,25 @@ input,select,textarea{font-size:16px}
 .sheetclose{border:0;background:#f0f2f3;border-radius:50%;width:30px;height:30px;font-size:18px;line-height:1;color:var(--muted)}
 #sheetShade{position:fixed;inset:0;z-index:305;background:rgba(20,30,25,.28)}
 #sheetShade.hidden{display:none}
+/* ドラッグで期限変更 */
+.task:not(.done){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.task.lifting{opacity:.35}
+.dragghost{position:fixed;z-index:400;pointer-events:none;box-shadow:0 10px 26px rgba(20,40,35,.28);transform:scale(1.03);opacity:.95;margin:0}
+.daygroup.droptarget{background:var(--green2);border-radius:10px;outline:2px dashed var(--green);outline-offset:3px}
+body.dragging .fab{display:none}
+#dropbar{position:fixed;left:0;right:0;bottom:0;z-index:390;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(20,35,30,.14);padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+#dropbar.hidden{display:none}
+#dropbar .droptitle{font-size:11px;color:var(--muted);text-align:center;margin-bottom:6px}
+#dropbar .dropzones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:720px;margin:auto}
+.dropzone{border:1.5px dashed #b9cbc2;border-radius:10px;padding:12px 4px;text-align:center;font-size:13px;font-weight:700;color:#42534b;background:#f7faf8}
+.dropzone.droptarget{background:var(--green);border-color:var(--green);color:#fff}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:420;background:#2b3330;color:#fff;font-size:13px;padding:9px 15px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:.95}
+.bkbanner{display:flex;align-items:center;gap:10px;background:#fff7ea;border:1px solid #efd3a4;color:#7a5418;border-radius:12px;padding:9px 10px 9px 12px;margin:0 0 10px;font-size:12.5px;font-weight:600}
+.bkbanner span{flex:1;line-height:1.4}
+.bkbanner button{flex:0 0 auto;border:0;background:var(--green);color:#fff;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:700}
+.bklast{font-size:12px;color:var(--muted);margin:0 0 10px}.bklast b{color:var(--ink)}
+.bkint{margin:0 0 10px}.bkint .choicegroup{justify-content:flex-start}.bkint .choice{flex:0 0 auto;min-width:52px;padding:7px 10px}
 body.editing .fab{display:none}
 label{display:block;font-size:12px;color:var(--muted);margin:11px 0 5px}input,select,textarea{width:100%;border:1px solid #dfe3e6;border-radius:10px;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}textarea{min-height:72px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formbuttons{display:flex;gap:8px;margin-top:15px}.formbuttons button{flex:1}
 .backuptext{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 10px}.backupactions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.notice{font-size:12px;color:var(--muted);line-height:1.55;margin-top:12px}
@@ -77,6 +96,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
 <body>
 <header><div class="headleft"><h1>MY TASK <span style="font-size:13px;color:var(--muted);font-weight:600">1.0</span></h1><div class="sub" id="todayLabel"></div></div><nav class="headnav" aria-label="メニュー"><button type="button" id="navGap">隙間時間</button><button type="button" id="navSettings">設定</button></nav></header>
 <main>
+ <div id="bkBanner" class="bkbanner hidden"><span id="bkMsg"></span><button type="button" id="bkNow">今すぐ保存</button></div>
  <div class="stats">
   <div class="stat"><b id="remaining">0</b><span>未完了</span></div>
   <div class="stat"><b id="todayCount">0</b><span>今日が期限</span></div>
@@ -132,13 +152,15 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  </section>
  <section class="panel hidden" id="backupPanel">
   <h3>データのバックアップ</h3>
-  <p class="backuptext">バックアップファイルをiCloud Driveに保存できます。復元すると、現在のタスクはバックアップ内容に置き換わります。</p>
+  <p class="backuptext">「バックアップを保存」→ 共有メニューの「"ファイル"に保存」→ iCloud Drive を選ぶと保存できます。ファイル名はいつも同じなので、前回のファイルを置き換えて保存できます。復元すると、現在のタスクはバックアップ内容に置き換わります。</p>
+  <div class="bklast">前回のバックアップ：<b id="bkLast">まだありません</b></div>
+  <div class="settingitem bkint"><label>お知らせする間隔</label><div class="choicegroup" data-setting="backupDays"><button type="button" class="choice" data-value="3">3日</button><button type="button" class="choice" data-value="7">7日</button><button type="button" class="choice" data-value="14">14日</button></div></div>
   <div class="backupactions">
-   <button class="secondary" id="exportBtn">バックアップを書き出す</button>
+   <button class="secondary" id="exportBtn">バックアップを保存</button>
    <button class="secondary" id="importBtn">バックアップを復元</button>
   </div>
   <input type="file" id="importFile" accept=".json,application/json" class="hidden">
-  <p class="notice">※この版はiPhone内にデータを保存します。iCloud Driveへの保存は手動です。Safariのサイトデータ消去や端末故障に備え、定期的にバックアップしてください。</p>
+  <p class="notice">※データはこのiPhone内に保存されます。設定した間隔がたつと、画面の上にお知らせが出ます。</p>
  </section>
 </main>
 <section class="panel hidden" id="repeatSheet" role="dialog" aria-label="繰り返しの設定">
@@ -153,6 +175,8 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  <div class="formbuttons"><button type="button" class="primary" id="repeatDone">決定</button></div>
 </section>
 <div id="sheetShade" class="hidden"></div>
+<div id="dropbar" class="hidden" aria-hidden="true"><div class="droptitle">ここに離すと期限を変更</div><div class="dropzones"><div class="dropzone" data-key="@today">今日</div><div class="dropzone" data-key="@tomorrow">明日</div><div class="dropzone" data-key="@nextmon">来週月曜</div><div class="dropzone" data-key="">期限なし</div></div></div>
+<div id="toast" role="status"></div>
 <button type="button" class="fab" id="floatingAdd"><span aria-hidden="true">＋</span> タスクを登録</button>
 <footer>MY TASK 1.0 · データはこのiPhoneのブラウザ内に保存されます</footer>
 <script>
@@ -163,7 +187,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  let showCompleted=false;
  let gapMode='short';
  const SETTINGS_KEY='mytask_v2_settings';
- let settings={duration:'medium',urgency:'medium',repeat:'none',fontSize:'small'};
+ let settings={duration:'medium',urgency:'medium',repeat:'none',fontSize:'small',backupDays:'7'};
  try{settings={...settings,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')}}catch(e){}
  delete settings.importance;
  const applyFont=()=>{const z={small:1,medium:1.12,large:1.25}[settings.fontSize]||1;document.documentElement.style.setProperty('--z',z)};
@@ -212,7 +236,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
    const u={high:'高',medium:'中',low:'低'}[x.urgency]||'中';
    const d={short:'短',medium:'中',long:'長'}[x.duration]||'中';
    const r={daily:'毎日',weekly:'毎週'+(x.repeatDays?.length?'（'+x.repeatDays.map(n=>'日月火水木金土'[n]).join('・')+'）':''),monthly:'毎月'+(x.repeatDays?.length?'（'+x.repeatDays.join('・')+'日）':'')}[x.repeat]||'';
-   return `<article class="task ${x.done?'done':''}">
+   return `<article class="task ${x.done?'done':''}" data-task="${x.id}">
     <input class="check" type="checkbox" data-action="toggle" data-id="${x.id}" ${x.done?'checked':''} aria-label="完了">
     <div class="taskmain"><div class="tasktop"><div class="tasktitle">${escapeHtml(x.title)}</div><div class="taskdue ${late?'late':''}">${x.due?(late?'超過 ':'')+dateLabel(x.due):'期限なし'}</div></div>${x.detail?`<div class="meta">${escapeHtml(x.detail)}</div>`:''}
      <div class="meta"><span class="tag ${x.category}">${x.category==='work'?'仕事':'プライベート'}</span><span class="tag">時間 ${d}</span><span class="tag ${x.urgency==='high'?'high':''}">緊急度 ${u}</span>${r?`<span class="tag">↻ ${r}</span>`:''}</div>
@@ -225,11 +249,12 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
    $('taskList').innerHTML=[...groups.entries()].map(([key,items])=>{
     items.sort((a,b)=>(a.done-b.done)||((b.created||0)-(a.created||0)));
     const label=key==='9999-99-99'?'期限なし':(key===t?'今日 · ':'')+dateLabel(key);
-    return `<section class="daygroup"><div class="daygrouphead">${label}<span class="daycount">${items.length}件</span></div><div class="daygroupitems">${items.map(taskCard).join('')}</div></section>`;
+    return `<section class="daygroup" data-key="${key==='9999-99-99'?'':key}"><div class="daygrouphead">${label}<span class="daycount">${items.length}件</span></div><div class="daygroupitems">${items.map(taskCard).join('')}</div></section>`;
    }).join('');
   }else $('taskList').innerHTML='<div class="empty">表示するタスクはありません。<br>新しいタスクを追加してみましょう。</div>';
   document.querySelectorAll('#filters .chip').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
   renderSuggestions();
+  try{updateBackupUI()}catch(e){}
  };
  const renderSuggestions=()=>{
   document.querySelectorAll('[data-gap]').forEach(b=>b.classList.toggle('active',b.dataset.gap===gapMode));
@@ -308,7 +333,7 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
  document.querySelectorAll('[data-setting]').forEach(group=>{
   const key=group.dataset.setting;
   group.querySelectorAll('.choice').forEach(b=>b.classList.toggle('selected',b.dataset.value===settings[key]));
-  group.addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;settings[key]=b.dataset.value;localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));group.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x===b));if(key==='fontSize')applyFont();});
+  group.addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;settings[key]=b.dataset.value;localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));group.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x===b));if(key==='fontSize')applyFont();if(key==='backupDays')updateBackupUI();});
  });
  document.querySelectorAll('[data-gap]').forEach(b=>b.addEventListener('click',()=>{gapMode=b.dataset.gap;renderSuggestions()}));
  $('taskForm').addEventListener('submit',e=>{
@@ -346,17 +371,83 @@ footer{max-width:720px;margin:18px auto 0;padding:0 14px;color:var(--muted);font
   const x=tasks.find(t=>t.id===b.dataset.gapComplete);if(!x)return;
   completeTask(x);
  });
+ /* ドラッグで期限変更（長押し→移動→離す） */
+ const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.tm);toast.tm=setTimeout(()=>t.classList.remove('show'),2200)};
+ const zf=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1;
+ const nextMonday=()=>{const d=new Date();d.setDate(d.getDate()+(((1-d.getDay())+7)%7||7));return fmtDate(d)};
+ const resolveKey=k=>k==='@today'?today():k==='@tomorrow'?(()=>{const d=new Date();d.setDate(d.getDate()+1);return fmtDate(d)})():k==='@nextmon'?nextMonday():k;
+ let drag=null;
+ const targetAt=(x,y)=>{const el=document.elementFromPoint(x,y);return el?el.closest('.dropzone,.daygroup'):null};
+ const setTarget=t=>{if(drag.target===t)return;if(drag.target)drag.target.classList.remove('droptarget');drag.target=t;if(t&&!(t.classList.contains('daygroup')&&t.dataset.key===(drag.task.due||'')))t.classList.add('droptarget');};
+ const autoScroll=()=>{if(!drag||!drag.on)return;const y=drag.y,h=innerHeight,bar=$('dropbar').offsetHeight*zf();let v=0;if(y<90)v=-Math.ceil((90-y)/6);else if(y>h-bar-70)v=Math.ceil((y-(h-bar-70))/6);if(v){scrollBy(0,v);setTarget(targetAt(drag.x,drag.y))}drag.raf=requestAnimationFrame(autoScroll)};
+ const startDrag=()=>{
+  const el=drag.el,rc=el.getBoundingClientRect(),z=zf();
+  const g=el.cloneNode(true);g.classList.add('dragghost');g.style.width=(rc.width/z)+'px';
+  drag.dx=drag.x-rc.left;drag.dy=drag.y-rc.top;drag.ghost=g;drag.on=true;
+  g.style.left=((drag.x-drag.dx)/z)+'px';g.style.top=((drag.y-drag.dy)/z)+'px';
+  document.body.appendChild(g);el.classList.add('lifting');document.body.classList.add('dragging');$('dropbar').classList.remove('hidden');
+  if(navigator.vibrate)navigator.vibrate(15);
+  drag.raf=requestAnimationFrame(autoScroll);
+ };
+ const endDrag=commit=>{
+  if(!drag)return;clearTimeout(drag.timer);cancelAnimationFrame(drag.raf);
+  if(drag.on){
+   const t=drag.target,x=drag.task;
+   drag.ghost.remove();drag.el.classList.remove('lifting');document.body.classList.remove('dragging');$('dropbar').classList.add('hidden');
+   if(t)t.classList.remove('droptarget');
+   if(commit&&t){const nd=resolveKey(t.dataset.key);if(nd!==(x.due||'')){x.due=nd;x.updated=Date.now();save();render();toast('期限を「'+(nd?dateLabel(nd):'期限なし')+'」に変更しました')}}
+  }
+  drag=null;
+ };
+ $('taskList').addEventListener('touchstart',e=>{
+  if(e.touches.length!==1)return;
+  const el=e.target.closest('.task');if(!el||el.classList.contains('done')||e.target.closest('input,button'))return;
+  const x=tasks.find(t=>t.id===el.dataset.task);if(!x)return;
+  const p=e.touches[0];
+  drag={el,task:x,x:p.clientX,y:p.clientY,sx:p.clientX,sy:p.clientY,on:false,target:null};
+  drag.timer=setTimeout(startDrag,420);
+ },{passive:true});
+ document.addEventListener('touchmove',e=>{
+  if(!drag)return;const p=e.touches[0];drag.x=p.clientX;drag.y=p.clientY;
+  if(!drag.on){if(Math.hypot(drag.x-drag.sx,drag.y-drag.sy)>8){clearTimeout(drag.timer);drag=null}return}
+  e.preventDefault();const z=zf();
+  drag.ghost.style.left=((drag.x-drag.dx)/z)+'px';drag.ghost.style.top=((drag.y-drag.dy)/z)+'px';
+  setTarget(targetAt(drag.x,drag.y));
+ },{passive:false});
+ document.addEventListener('touchend',()=>endDrag(true));
+ document.addEventListener('touchcancel',()=>endDrag(false));
+ document.addEventListener('contextmenu',e=>{if(drag)e.preventDefault()});
  $('taskList').addEventListener('change',e=>{
   if(e.target.dataset.action!=='toggle')return;
   const x=tasks.find(t=>t.id===e.target.dataset.id);if(!x)return;
   if(e.target.checked)completeTask(x);else{x.done=false;x.updated=Date.now();save();render()}
  });
- $('exportBtn').addEventListener('click',()=>{
+ const BK_KEY='mytask_last_backup';
+ const lastBackup=()=>{try{return Number(localStorage.getItem(BK_KEY))||0}catch(e){return 0}};
+ const updateBackupUI=()=>{
+  const lb=lastBackup(),days=Number(settings.backupDays)||7;
+  $('bkLast').textContent=lb?new Date(lb).toLocaleString('ja-JP',{month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'}):'まだありません';
+  const passed=lb?Math.floor((Date.now()-lb)/86400000):null;
+  const need=tasks.length>0&&(passed===null||passed>=days);
+  $('bkBanner').classList.toggle('hidden',!need);
+  if(need)$('bkMsg').textContent=passed===null?'まだバックアップがありません':'前回のバックアップから'+passed+'日たちました';
+ };
+ const doBackup=async()=>{
   const payload={app:'MY TASK',version:1.0,exportedAt:new Date().toISOString(),settings,tasks};
-  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-task-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
-  alert('バックアップファイルを作成しました。共有メニューから「ファイルに保存」を選び、iCloud Driveに保存してください。');
- });
+  const json=JSON.stringify(payload,null,2),name='MYTASK_backup.json';
+  const done=()=>{try{localStorage.setItem(BK_KEY,String(Date.now()))}catch(e){}updateBackupUI();toast('バックアップしました')};
+  let file=null;try{file=new File([json],name,{type:'application/json'})}catch(e){}
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file]});done()}catch(e){if(e&&e.name!=='AbortError')toast('保存できませんでした')}
+   return;
+  }
+  const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  done();
+ };
+ $('exportBtn').addEventListener('click',doBackup);
+ $('bkNow').addEventListener('click',doBackup);
+ updateBackupUI();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateBackupUI()});
  $('importBtn').addEventListener('click',()=>$('importFile').click());
  $('importFile').addEventListener('change',async e=>{
   const file=e.target.files[0];if(!file)return;
